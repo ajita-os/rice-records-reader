@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Ajita · Where does this number come from?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173d36;--dark:#0a594b;--line:#cdd7cf;--muted:#47635a;--warm:#fbf9f2;--yellow:#f5dfa2;--wash:#e3eee8;--amber:#be7506}
+body{margin:0;background:var(--warm);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1170px,93%);margin:auto}
+header,footer,.row,.links,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:17px 0;font-size:14px;color:var(--muted)}
+header{border-bottom:1px solid var(--line)}
+header strong{font:700 29px/1 Georgia,serif;letter-spacing:-1.6px;color:var(--ink)}
+h1,h2,h3,p,ol{margin:0}
+h1{font:600 clamp(29px,3.3vw,43px)/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-1.3px;margin:24px 0 10px}
+h2{font-size:19px;line-height:1.35}
+.lead{max-width:900px;margin-bottom:18px;color:#345349}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
+select,button,.file,.action{background:white;cursor:pointer;border:1px solid #7f968b;border-radius:6px;padding:8px 13px;line-height:1.35}
+select{width:100%;padding-right:6px}
+button:hover,.file:hover,.action:hover{background:var(--wash)}
+:focus-visible{outline:3px solid #cb7703;outline-offset:3px}
+.file:focus-within{outline:3px solid #cb7703;outline-offset:3px}
+#vnTable th button:focus-visible,#phTable td button:focus-visible{outline-offset:-3px}
+.tour{font-size:14px;font-weight:650;color:var(--muted);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.card{display:grid;gap:3px;align-content:start;text-align:left;border-radius:10px;padding:12px 14px;-webkit-tap-highlight-color:transparent}
+.card[aria-pressed=true]{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark);background:#f1f7f4}
+.tag{font-size:13px;color:var(--muted)}
+.ctitle{font-weight:650}
+.cdesc{font-size:14px;color:#345349}
+nav{gap:7px;padding-bottom:17px}
+nav button{font-weight:600;padding:10px 16px}
+nav button[aria-pressed=true],.action{background:var(--dark);color:white;border-color:var(--dark)}
+.action:hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:24px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,2vw,25px);min-width:0}
+.content{display:grid;gap:16px;min-width:0}
+.sub,small,footer,#place{color:var(--muted);font-size:14px}
+.key{font-size:14px;font-weight:650;display:block;margin-bottom:6px}
+.value{font:normal clamp(39px,4.6vw,60px)/1.1 Georgia,serif;letter-spacing:-1px}
+#context{font-weight:600;margin-top:6px}
+#reason{margin-top:7px;color:#345349}
+.boxes{display:grid;gap:8px;margin-top:9px}
+.box{padding:9px 12px;border-left:4px solid;font-size:15px}
+.box.risk{background:#fff5dc;border-color:var(--amber);color:#5f4314}
+.box.keep{background:#e9f4ee;border-color:var(--dark)}
+.boxhead{display:block;font-size:13px;font-weight:650;margin-bottom:2px}
+#pointer{margin-top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row>*{min-width:0}
+.picks{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.shortcuts{margin-top:11px;gap:6px}
+.shortcuts button{font-size:14px;padding:6px 9px}
+.avg{font-weight:650}
+.ask{border-top:1px solid var(--line);padding-top:14px}
+#questionHint{margin:-2px 0 7px}
+textarea{display:block;width:100%;border:1px solid #7f968b;border-radius:6px;resize:vertical;background:#f8faf8;padding:9px 11px;margin-bottom:10px;min-height:92px}
+a{color:var(--dark);text-underline-offset:3px;overflow-wrap:anywhere}
+.action{text-decoration:none;display:inline-block;font-size:15px}
+.links{gap:16px;margin-top:12px;font-size:14px}
+#place{margin-top:4px;overflow-wrap:anywhere}
+#tableBox{overflow:auto;max-height:520px;margin:15px 0 10px;border:1px solid var(--line)}
+table{width:100%;border-spacing:0;background:white;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+caption{caption-side:top;text-align:left;padding:8px 10px;font-size:13px;color:var(--muted);background:#f3f6f3;border-bottom:1px solid #e0e6df}
+th,td{border-right:1px solid #e0e6df;border-bottom:1px solid #e0e6df;font-weight:400}
+thead th{position:sticky;top:0;z-index:1;background:var(--ink);color:white;text-align:center;padding:6px;font-size:12px;line-height:1.3}
+#vnTable td{padding:6px 8px;white-space:nowrap}
+#vnTable td.txt{text-align:left}
+#vnTable tbody tr{cursor:pointer}
+#vnTable tbody tr:hover td{background:#eef5f1}
+#vnTable tbody th{padding:0;background:#f3f6f3}
+#vnTable tbody th button{display:block;width:100%;min-width:38px;padding:6px;border:0;border-radius:0;background:transparent;text-align:center}
+#vnTable tbody tr.selected td{background:#ffe7a8;box-shadow:inset 0 2px 0 var(--dark),inset 0 -2px 0 var(--dark)}
+#vnTable tbody tr.selected th{background:var(--yellow);box-shadow:inset 4px 0 0 var(--dark),inset 0 2px 0 var(--dark),inset 0 -2px 0 var(--dark)}
+#vnTable tbody tr.selected th button{background:var(--dark);color:white}
+#vnTable tbody tr.pair td{background:#fff3d1;box-shadow:inset 0 2px 0 var(--amber),inset 0 -2px 0 var(--amber)}
+#vnTable tbody tr.pair th{box-shadow:inset 4px 0 0 var(--amber),inset 0 2px 0 var(--amber),inset 0 -2px 0 var(--amber)}
+#phTable{white-space:nowrap}
+#phTable tr th{padding:6px;background:#f3f6f3}
+#phTable thead th{background:var(--ink)}
+#phTable td{padding:0}
+#phTable td button{display:block;width:100%;min-width:56px;padding:7px;border:0;border-radius:0;text-align:right}
+#phTable td button.na{color:#955d0b;background:#fdf4db}
+#phTable td button.zero{color:#0b5d4e;background:#e2f3ec;font-weight:650}
+#phTable td button[aria-current=true]{background:var(--dark);color:white}
+#phTable tr.selected th{background:var(--yellow)}
+#phTable tr.pair th{background:#fff3d1;box-shadow:inset 0 2px 0 var(--amber),inset 0 -2px 0 var(--amber)}
+#phTable tr.pair th:first-child{box-shadow:inset 4px 0 0 var(--amber),inset 0 2px 0 var(--amber),inset 0 -2px 0 var(--amber)}
+.cite{margin-top:8px;overflow-wrap:anywhere}
+.filecheck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;align-items:center}
+.filecheck h2,.limits h2{font-size:17px}
+.file{position:relative;display:inline-block;overflow:hidden;font-size:15px}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+code{font:13px/1.45 Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+#hashStatus{display:block;font-weight:600;margin-top:4px}
+#hashStatus[data-result=bad]{color:#a43620}
+#hashStatus[data-result=ok]{color:#006040}
+details{font-size:14px;color:var(--muted);margin-top:7px}
+summary{cursor:pointer}
+.limits{margin:20px 0 6px}
+.limits ol{padding-left:20px;margin-top:8px;font-size:15px}
+.limits li{margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){.cards{grid-template-columns:minmax(0,1fr);gap:8px}.grid{grid-template-columns:minmax(0,1fr);gap:15px}header,footer{font-size:13px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:9px 4px}h1{margin:18px 0 10px}.filecheck{grid-template-columns:1fr}.file{justify-self:start}.picks{grid-template-columns:1fr 1fr}.picks label:first-child{grid-column:1/-1}.panel{padding:15px}.content{gap:13px}.row{gap:5px}.value{font-size:40px}#tableBox{max-height:60vh}table{font-size:14px}thead th{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="row"><strong>Ajita</strong><span id="crumb"></span></div>
+<div class="row"><span id="tagline"></span><button type="button" id="lang"></button></div>
+</header>
+<main>
+<h1 id="h1"></h1>
+<p id="lead" class="lead"></p>
+<noscript><p class="lead">This page needs JavaScript. It runs in your browser and makes no network request by itself.</p></noscript>
+<h2 id="tourLabel" class="tour"></h2>
+<div class="cards" role="group" aria-labelledby="tourLabel">
+<button type="button" class="card" id="card1"><span class="tag" id="card1Tag"></span><span class="ctitle" id="card1Title"></span><span class="cdesc" id="card1Desc"></span></button>
+<button type="button" class="card" id="card2"><span class="tag" id="card2Tag"></span><span class="ctitle" id="card2Title"></span><span class="cdesc" id="card2Desc"></span></button>
+<button type="button" class="card" id="card3"><span class="tag" id="card3Tag"></span><span class="ctitle" id="card3Title"></span><span class="cdesc" id="card3Desc"></span></button>
+</div>
+<nav id="nav">
+<button type="button" data-page="vn" id="tabVn"></button>
+<button type="button" data-page="ph" id="tabPh"></button>
+</nav>
+<div class="grid">
+<section class="panel content" id="reading">
+<div id="vnPick">
+<label for="season" class="key" id="seasonLabel"></label>
+<select id="season"></select>
+</div>
+<div id="phPick" hidden>
+<div class="picks">
+<label><span class="key" id="tabLabel"></span><select id="tab"></select></label>
+<label><span class="key" id="plotLabel"></span><select id="plot"></select></label>
+<label><span class="key" id="lineLabel"></span><select id="line"></select></label>
+</div>
+</div>
+<div id="interpretation">
+<div id="measure" class="sub"></div>
+<div id="value" class="value"></div>
+<p id="context"></p>
+<p id="reason"></p>
+<div id="boxes" class="boxes" hidden>
+<div class="box risk"><span class="boxhead" id="riskHead"></span><span id="riskText"></span></div>
+<div class="box keep"><span class="boxhead" id="keepHead"></span><span id="keepText"></span></div>
+</div>
+<p id="pointer" class="sub" hidden></p>
+<div class="row shortcuts" id="vnShort"><button type="button" id="duplicate"></button><button type="button" id="compare"></button></div>
+</div>
+<p id="announce" class="vh" aria-live="polite" aria-atomic="true"></p>
+<div id="calculation" hidden>
+<p id="average" class="avg"></p>
+<p class="sub" id="scope"></p>
+<details id="cellsBox"><summary id="cellsSummary"></summary><p id="included"></p><p id="excluded"></p></details>
+</div>
+<div class="ask">
+<label for="question" class="key" id="questionLabel"></label>
+<p class="sub" id="questionHint"></p>
+<textarea id="question" rows="5" maxlength="1800" aria-describedby="questionHint"></textarea>
+<div class="row"><button type="button" id="save"></button><small id="saved" role="status"></small></div>
+</div>
+</section>
+<section class="panel" id="sourcePanel">
+<h2 id="sourceTitle"></h2><p id="place"></p>
+<div id="tableBox"></div>
+<p id="legend" class="sub" hidden></p>
+<p id="keyNote" class="sub" hidden></p>
+<p id="caption" class="sub"></p>
+<p id="cite" class="sub cite"></p>
+<div class="links"><a class="action" id="remote" target="_blank" rel="noopener noreferrer"></a></div>
+</section>
+</div>
+<section class="filecheck">
+<div><h2 id="verifyH"></h2>
+<p class="sub" id="verifyP"></p>
+<p class="sub" id="fileName"></p>
+<output id="hashStatus" aria-live="polite"></output>
+<details><summary id="verifySummary"></summary>
+<code id="hash"></code>
+<p id="verifyDetails"></p></details></div>
+<label class="file"><span id="chooseFile"></span><input type="file" id="file"></label>
+</section>
+<section class="panel limits"><h2 id="limitsH"></h2><ol id="limits"></ol></section>
+</main>
+<footer><span><span id="foot"></span><a id="srcLink" href="https://github.com/ajita-os/rice-records-reader/blob/main/SOURCES.md" target="_blank" rel="noopener noreferrer">SOURCES.md</a> · <a id="readmeLink" href="https://github.com/ajita-os/rice-records-reader/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a></span><span id="build"></span></footer>
+<script>
+'use strict';
+const BUILD='source rows test page 0.2.2 · 2026-12-16';
+const SRC={
+vn:{file:'20190710.pdf',size:961629,hash:'ca9235ca74de9d549a897ccb0731858ad267e2893a9e06cecefdd46dac3a2335',url:'https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21'},
+ph:{file:'soil_water_potential_IRRI.xlsx',size:15015,hash:'4f61f33d4e0f1045a7b016ef22747ec4989880c8e51240851b40e2ac131ef88b',url:'https://doi.org/10.5281/zenodo.21539862'}
+};
+const HEAD=['#','Season','Water management','Average drying period (d)','Average number of drying periods','Average Water level (cm)','Average of standard deviation (cm)'];
+const PAPER='“Policy suggestions corresponding to technology for the mitigation of greenhouse gas emissions from rice cultivation in the Mekong Delta, Vietnam”';
+const DATASET='“Phenotypes of 32 tropical japonica rice genotypes under non-continuously flooded and continuously flooded conditions at International Rice Research Institute in the Philippines”';
+const rows=[["2015","Sp-Su","FAWD","34.5","6.5","-0.6","6.7"],["2015","Sp-Su","CF","10.0","3.3","4.7","3.4"],["2016","Su-Au","FAWD","32.3","6.0","1.0","6.8"],["2016","Su-Au","CF","5.7","1.3","6.7","4.1"],["2016","Wi-Sp","FAWD","41.5","6.0","-2.1","7.3"],["2016","Wi-Sp","CF","4.8","1.8","4.7","3.9"],["2016","Sp-Su","FAWD","37.0","6.0","-1.9","7.8"],["2016","Sp-Su","CF","8.0","1.8","5.4","5.0"],["2016","Su-Au","FAWD","22.8","5.8","1.6","6.2"],["2016","Su-Au","CF","2.5","1.3","6.0","3.3"],["2017","Wi-Sp","FAWD","42.0","7.8","-2.6","8.2"],["2017","Wi-Sp","CF","6.5","2.0","5.9","4.3"],["2017","Sp-Su","FAWD","26.8","5.7","1.6","6.1"],["2017","Sp-Su","CF","4.5","1.8","6.0","3.7"],["2017","Su-Au","FAWD","25.8","6.8","2.1","7.2"],["2017","Su-Au","CF","11.8","3.6","4.5","6.1"],["2018","Wi-Sp","FAWD","33.8","5.7","-0.4","6.5"],["2018","Wi-Sp","CF","11.5","3.8","3.3","5.0"]];
+const book={"2023WS":{"A1":"Date","B1":"Depth","C1":"Plot_8","D1":"Plot_24","E1":"Plot_37","F1":"Plot_51","G1":"Plot_74","H1":"Plot_90","I1":"Plot_101","J1":"Plot_117","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","G2":"kPa","H2":"kPa","I2":"kPa","J2":"kPa","A3":"45128","B3":"30","C3":"-11","D3":"-14","E3":"-8","F3":"-10","G3":"-11","H3":"-12","I3":"-12","J3":"-18","A4":"45131","B4":"30","C4":"-10","D4":"-10","E4":"-8","F4":"-4","G4":"-4","H4":"-4","I4":"-10","J4":"-10","A5":"45133","B5":"30","C5":"-14","D5":"-16","E5":"-10","F5":"-10","G5":"-10","H5":"-10","I5":"-8","J5":"-16","A6":"45135","B6":"30","C6":"-16","D6":"-16","E6":"-12","F6":"-10","G6":"-10","H6":"-10","I6":"-10","J6":"-16","A7":"45138","B7":"30","C7":"-14","D7":"-14","E7":"-12","F7":"-10","G7":"-10","H7":"-10","I7":"-10","J7":"-14","A8":"45140","B8":"30","C8":"-10","D8":"-14","E8":"-10","F8":"-8","G8":"-8","H8":"-8","I8":"-8","J8":"-10","A9":"45142","B9":"30","C9":"-12","D9":"-18","E9":"-6","F9":"-10","G9":"-10","H9":"-12","I9":"-10","J9":"-10","A10":"45145","B10":"30","C10":"-12","D10":"-20","E10":"-6","F10":"-12","G10":"-10","H10":"-12","I10":"-12","J10":"-16","A11":"45146","B11":"30","C11":"-16","D11":"-20","E11":"-16","F11":"-12","G11":"-12","H11":"-12","I11":"-12","J11":"-18","A12":"45149","B12":"30","C12":"-16","D12":"-20","E12":"-16","F12":"-12","G12":"-18","H12":"-14","I12":"-12","J12":"-18","A13":"45152","B13":"30","C13":"-14","D13":"-18","E13":"-12","F13":"-10","G13":"-12","H13":"-10","I13":"-10","J13":"-14","A14":"45154","B14":"30","C14":"-14","D14":"-16","E14":"-12","F14":"-12","G14":"-12","H14":"-12","I14":"-12","J14":"-14","A15":"45156","B15":"30","C15":"-14","D15":"-16","E15":"-12","F15":"-12","G15":"-14","H15":"-10","I15":"-12","J15":"-16","A16":"45161","B16":"30","C16":"-12","D16":"-16","E16":"-16","F16":"-10","G16":"-10","H16":"-8","I16":"-10","J16":"-12","A17":"45163","B17":"30","C17":"-12","D17":"-16","E17":"-16","F17":"-10","G17":"-12","H17":"-12","I17":"-10","J17":"-14","A18":"45168","B18":"30","C18":"-16","D18":"-18","E18":"-16","F18":"-12","G18":"-12","H18":"-12","I18":"-12","J18":"-14","A19":"45170","B19":"30","C19":"-14","D19":"-18","E19":"-14","F19":"-12","G19":"-14","H19":"-12","I19":"-10","J19":"-16","A20":"45173","B20":"30","C20":"-14","D20":"-18","E20":"-16","F20":"-12","G20":"-12","H20":"-12","I20":"-10","J20":"-12","A21":"45177","B21":"30","C21":"-12","D21":"-22","E21":"-12","F21":"-12","G21":"-14","H21":"-12","I21":"-12","J21":"-14","A22":"45180","B22":"30","C22":"-14","D22":"-24","E22":"-16","F22":"-10","G22":"-18","H22":"-12","I22":"-10","J22":"-12","A23":"45182","B23":"30","C23":"-14","D23":"-18","E23":"-14","F23":"-10","G23":"-12","H23":"-10","I23":"-10","J23":"-12","A24":"45184","B24":"30","C24":"-12","D24":"-18","E24":"-16","F24":"-10","G24":"-12","H24":"-10","I24":"-10","J24":"-14","A25":"45187","B25":"30","C25":"-16","D25":"-18","E25":"-14","F25":"-10","G25":"-16","H25":"-12","I25":"-12","J25":"-14","A26":"45189","B26":"30","C26":"-16","D26":"-20","E26":"-14","F26":"-10","G26":"-16","H26":"-12","I26":"-10","J26":"-14","A27":"45191","B27":"30","C27":"-12","D27":"-16","E27":"-12","F27":"-10","G27":"-10","H27":"-10","I27":"-10","J27":"-12","A28":"45194","B28":"30","C28":"-14","D28":"-18","E28":"-14","F28":"-10","G28":"-10","H28":"-10","I28":"-10","J28":"-14","A29":"45196","B29":"30","C29":"-14","D29":"-18","E29":"-14","F29":"-10","G29":"-12","H29":"-12","I29":"-10","J29":"-12","A30":"45198","B30":"30","C30":"-14","D30":"-18","E30":"-14","F30":"-10","G30":"-12","H30":"-12","I30":"-10","J30":"-14"},"2024DS":{"A1":"Date","B1":"Depth","C1":"Plot_4","D1":"Plot_20","E1":"Plot_39","F1":"Plot_55","G1":"Plot_70","H1":"Plot_86","I1":"Plot_105","J1":"Plot_121","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","G2":"kPa","H2":"kPa","I2":"kPa","J2":"kPa","A3":"45310","B3":"15","C3":"-12","D3":"-10","E3":"-10","F3":"-24","G3":"-24","H3":"-10","I3":"-10","J3":"-10","A4":"45313","B4":"15","C4":"-22","D4":"-10","E4":"-10","F4":"-30","G4":"-36","H4":"-44","I4":"-10","J4":"-12","A5":"45317","B5":"15","C5":"-18","D5":"-20","E5":"-16","F5":"-18","G5":"-14","H5":"-14","I5":"-12","J5":"-18","A6":"45320","B6":"15","C6":"-24","D6":"-10","E6":"-12","F6":"-28","G6":"-24","H6":"-34","I6":"-20","J6":"-16","A7":"45322","B7":"15","C7":"-20","D7":"-18","E7":"-16","F7":"-36","G7":"-38","H7":"-50","I7":"-20","J7":"-16","A8":"45324","B8":"15","C8":"-22","D8":"-20","E8":"-30","F8":"-38","G8":"-46","H8":"-68","I8":"-38","J8":"-40","A9":"45327","B9":"15","C9":"-16","D9":"-18","E9":"-10","F9":"-10","G9":"-20","H9":"-18","I9":"-16","J9":"-12","A10":"45329","B10":"15","C10":"-18","D10":"-20","E10":"-30","F10":"-20","G10":"-26","H10":"-42","I10":"-32","J10":"-20","A11":"45334","B11":"15","C11":"-36","D11":"-20","E11":"-24","F11":"-48","G11":"-60","H11":"-64","I11":"-44","J11":"-30","A12":"45335","B12":"15","C12":"-30","D12":"-22","E12":"-20","F12":"-44","G12":"-48","H12":"-60","I12":"-40","J12":"-34","A13":"45350","B13":"15","C13":"-36","D13":"-40","E13":"-28","F13":"-18","G13":"-28","H13":"-26","I13":"-28","J13":"-30","A14":"45352","B14":"15","C14":"-38","D14":"-42","E14":"-32","F14":"-26","G14":"-40","H14":"-30","I14":"-28","J14":"-34","A15":"45355","B15":"15","C15":"-24","D15":"-30","E15":"-28","F15":"-32","G15":"-38","H15":"-44","I15":"-34","J15":"-30","A16":"45357","B16":"15","C16":"-20","D16":"-24","E16":"-18","F16":"-20","G16":"-30","H16":"-20","I16":"-24","J16":"-22","A17":"45359","B17":"15","C17":"-24","D17":"-20","E17":"-30","F17":"-28","G17":"-24","H17":"-20","I17":"-20","J17":"-30","A18":"45362","B18":"15","C18":"-30","D18":"-24","E18":"-32","F18":"-28","G18":"-32","H18":"-28","I18":"-30","J18":"-32","A19":"45364","B19":"15","C19":"-28","D19":"-30","E19":"-24","F19":"-38","G19":"-50","H19":"-44","I19":"-32","J19":"-28","A20":"45369","B20":"15","C20":"-30","D20":"-28","E20":"-20","F20":"-18","G20":"-24","H20":"-20","I20":"-18","J20":"-20","A21":"45371","B21":"15","C21":"-20","D21":"-24","E21":"-28","F21":"-24","G21":"-20","H21":"-20","I21":"-24","J21":"-20","A22":"45373","B22":"15","C22":"-20","D22":"-18","E22":"-24","F22":"-22","G22":"-20","H22":"-22","I22":"-24","J22":"-22","A23":"45376","B23":"15","C23":"-28","D23":"-38","E23":"-30","F23":"-28","G23":"-28","H23":"-40","I23":"-30","J23":"-24","A24":"45378","B24":"15","C24":"-24","D24":"-28","E24":"-30","F24":"-22","G24":"-28","H24":"-36","I24":"-30","J24":"-24","A25":"45378","B25":"15","C25":"NA","D25":"-28","E25":"NA","F25":"-22","G25":"NA","H25":"NA","I25":"NA","J25":"NA","A26":"45383","B26":"15","C26":"NA","D26":"-28","E26":"NA","F26":"-20","G26":"NA","H26":"NA","I26":"NA","J26":"NA","A27":"45310","B27":"30","C27":"-10","D27":"-10","E27":"-10","F27":"-14","G27":"-20","H27":"-12","I27":"-10","J27":"-10","A28":"45313","B28":"30","C28":"-12","D28":"-10","E28":"-10","F28":"-20","G28":"-20","H28":"-16","I28":"-10","J28":"-12","A29":"45317","B29":"30","C29":"-10","D29":"-10","E29":"-8","F29":"-10","G29":"-10","H29":"-10","I29":"-10","J29":"-10","A30":"45320","B30":"30","C30":"-12","D30":"-8","E30":"-8","F30":"-12","G30":"-16","H30":"-12","I30":"-10","J30":"-10","A31":"45322","B31":"30","C31":"-10","D31":"-10","E31":"-8","F31":"-20","G31":"-20","H31":"-12","I31":"-10","J31":"-8","A32":"45324","B32":"30","C32":"-14","D32":"-10","E32":"-14","F32":"-20","G32":"-24","H32":"-20","I32":"-18","J32":"-22","A33":"45327","B33":"30","C33":"-8","D33":"-8","E33":"-4","F33":"-12","G33":"-16","H33":"-14","I33":"-8","J33":"-8","A34":"45329","B34":"30","C34":"-8","D34":"-10","E34":"-16","F34":"-10","G34":"-20","H34":"-16","I34":"-18","J34":"-12","A35":"45334","B35":"30","C35":"-20","D35":"-10","E35":"-12","F35":"-20","G35":"-24","H35":"-28","I35":"-20","J35":"-16","A36":"45335","B36":"30","C36":"-16","D36":"-10","E36":"-10","F36":"-20","G36":"-20","H36":"-26","I36":"-20","J36":"-20","A37":"45350","B37":"30","C37":"-20","D37":"-22","E37":"-16","F37":"-10","G37":"-18","H37":"-12","I37":"-16","J37":"-16","A38":"45352","B38":"30","C38":"-18","D38":"-20","E38":"-16","F38":"-12","G38":"-20","H38":"-16","I38":"-18","J38":"-20","A39":"45355","B39":"30","C39":"-12","D39":"-18","E39":"-16","F39":"-14","G39":"-20","H39":"-18","I39":"-24","J39":"-14","A40":"45357","B40":"30","C40":"-10","D40":"-16","E40":"-10","F40":"-10","G40":"-12","H40":"-10","I40":"-16","J40":"-12","A41":"45359","B41":"30","C41":"-12","D41":"-10","E41":"-18","F41":"-14","G41":"-16","H41":"-10","I41":"-12","J41":"-18","A42":"45362","B42":"30","C42":"-14","D42":"-10","E42":"-16","F42":"-12","G42":"-18","H42":"-14","I42":"-16","J42":"-18","A43":"45364","B43":"30","C43":"-18","D43":"-16","E43":"-14","F43":"-16","G43":"-20","H43":"-22","I43":"-18","J43":"-14","A44":"45369","B44":"30","C44":"-16","D44":"-14","E44":"-10","F44":"-10","G44":"-14","H44":"-10","I44":"-10","J44":"-14","A45":"45371","B45":"30","C45":"-10","D45":"-14","E45":"-16","F45":"-14","G45":"-12","H45":"-10","I45":"-12","J45":"-10","A46":"45373","B46":"30","C46":"-10","D46":"-8","E46":"-10","F46":"-12","G46":"-12","H46":"-12","I46":"-14","J46":"-12","A47":"45376","B47":"30","C47":"-12","D47":"-18","E47":"-14","F47":"-12","G47":"-18","H47":"-18","I47":"-14","J47":"-14","A48":"45378","B48":"30","C48":"-12","D48":"-16","E48":"-18","F48":"-14","G48":"-16","H48":"-20","I48":"-18","J48":"-16","A49":"45378","B49":"30","C49":"NA","D49":"-16","E49":"NA","F49":"-14","G49":"NA","H49":"NA","I49":"NA","J49":"NA","A50":"45383","B50":"30","C50":"NA","D50":"-18","E50":"NA","F50":"-10","G50":"NA","H50":"NA","I50":"NA","J50":"NA"},"2024WS":{"A1":"Date","B1":"Depth","C1":"Plot_8","D1":"Plot_50","E1":"Plot_75","F1":"Plot_108","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","A3":"45492","B3":"30","C3":"-6","D3":"-4","E3":"-10","F3":"-12","A4":"45495","B4":"30","C4":"-6","D4":"-2","E4":"0","F4":"-12","A5":"45502","B5":"30","C5":"-6","D5":"-8","E5":"-6","F5":"-12","A6":"45504","B6":"30","C6":"-12","D6":"-14","E6":"-12","F6":"-14","A7":"45506","B7":"30","C7":"-10","D7":"-14","E7":"-14","F7":"-14","A8":"45509","B8":"30","C8":"-10","D8":"-10","E8":"-12","F8":"-14","A9":"45511","B9":"30","C9":"-16","D9":"-14","E9":"-14","F9":"-14","A10":"45513","B10":"30","C10":"-12","D10":"-14","E10":"-14","F10":"-14","A11":"45516","B11":"30","C11":"-20","D11":"-18","E11":"-22","F11":"-24","A12":"45518","B12":"30","C12":"-20","D12":"-14","E12":"-18","F12":"-16","A13":"45520","B13":"30","C13":"-22","D13":"-20","E13":"-24","F13":"-18","A14":"45523","B14":"30","C14":"-22","D14":"-24","E14":"-20","F14":"-22","A15":"45525","B15":"30","C15":"-36","D15":"-24","E15":"-22","F15":"-30","A16":"45531","B16":"30","C16":"-14","D16":"-12","E16":"-14","F16":"-14","A17":"45534","B17":"30","C17":"-38","D17":"-20","E17":"-28","F17":"-36","A18":"45541","B18":"30","C18":"-4","D18":"-8","E18":"-6","F18":"-10","A19":"45545","B19":"30","C19":"-18","D19":"-14","E19":"-12","F19":"-18","A20":"45548","B20":"30","C20":"-16","D20":"-14","E20":"-12","F20":"-14","A21":"45551","B21":"30","C21":"-18","D21":"-24","E21":"-20","F21":"-24","A22":"45553","B22":"30","C22":"-24","D22":"-32","E22":"-28","F22":"-30","A23":"45555","B23":"30","C23":"-16","D23":"-20","E23":"-18","F23":"-24","A24":"45558","B24":"30","C24":"-10","D24":"-12","E24":"-10","F24":"-10","A25":"45560","B25":"30","C25":"-12","D25":"-14","E25":"-18","F25":"-16","A26":"45562","B26":"30","C26":"-20","D26":"-18","E26":"-22","F26":"-24","A27":"45565","B27":"30","C27":"-28","D27":"-24","E27":"-30","F27":"-36","A28":"45567","B28":"30","C28":"-18","D28":"-20","E28":"-18","F28":"-22","A29":"45569","B29":"30","C29":"-22","D29":"-16","E29":"-18","F29":"-28","A30":"45572","B30":"30","C30":"-30","D30":"-22","E30":"-24","F30":"-40"}};
+const T={
+en:{
+title:'Ajita · Where does this number come from?',
+crumb:' / Rice field records',
+tagline:'Test page · two public sources · runs in your browser',
+lang:'Tiếng Việt',
+h1:'Where does this number come from?',
+lead:'When field records are summarised or moved to other software, rows that share a label can be merged, a cell that says NA can be counted as zero, and a written zero can be dropped. On this test page, two published rice sources stand in for a cooperative’s own records. Pick a card to go from a figure to its row, and to a question for the person who keeps the records.',
+tourLabel:'Three places to look',
+card1Tag:'An Giang · printed table',
+card1Title:'Two rows, one label',
+card1Desc:(label,a,b)=>'Rows 3 and 9 both read '+label+': '+a+' cm and '+b+' cm. A list keyed by label keeps only one.',
+card2Tag:'Philippines · workbook',
+card2Title:'Two cells say NA',
+card2Desc:(plot,depth,n,total)=>'Sheet 2024DS, cells C25 and C26. The mean for '+plot+' at '+depth+' cm uses '+n+' readings, not '+total+'.',
+card3Tag:'Philippines · workbook',
+card3Title:'A written zero',
+card3Desc:'Sheet 2024WS, cell E4 holds 0 kPa. This page counts it as one reading.',
+navLabel:'Choose a source',
+readingLabel:'Reading and question',
+sourceLabel:'Place in the source',
+tabVn:'An Giang · 18 rows',
+tabPh:'Philippines · 720 cells',
+seasonLabel:'Row in the table of results by season',
+toCF:'Show the continuous-flooding row',
+toFAWD:'Show the FAWD row',
+dupDefault:'Go to the two rows with one label',
+dupOther:'Show the other row with this label',
+sheet:'Sheet',plot:'Plot',line:'Row',
+measureVn:'Average water level for the season',
+method:{FAWD:"FAWD, farmers' alternate wetting and drying",CF:'CF, continuous flooding'},
+ctxVn:(label,m)=>label+' as printed · '+m,
+riskHead:'If handled another way',
+keepHead:'What this page does',
+riskDup:(n,a,b,va,vb)=>'A list that uses the label as its key has room for '+n+' of the 18 rows. Of rows '+a+' and '+b+' ('+va+' cm and '+vb+' cm), one would be dropped.',
+keepDup:(a,b)=>'Keeps all 18 rows by position, frames rows '+a+' and '+b+', and drafts a question. Ask before merging the rows or changing a year.',
+pointer:'Elsewhere in the same appendix, Tables 3 and 4 (PDF page 22) print the second season as 2015 Su-Au; Tables 7 and 9 (PDF pages 23 and 24) print it as 2016 Su-Au, as this table does. As of 16 December 2026, Ajita has not asked the authors or the publisher. A repeated label is a point to ask about, not a conclusion.',
+reasonSingle:'This table gives one average per season and water management. The report says water level was measured from the sowing day to the harvesting day with field water tubes at three points per experimental site; to see single readings, those records are needed.',
+qDup:(a,b,label)=>'Rows '+a+' and '+b+' of Appendix Table 1 both read '+label+'. Which season does each row belong to, and what tells them apart?',
+qSingle:(v,label)=>'Which measuring points and dates give the average of '+v+' cm for '+label+'? Where can I see those rows?',
+placeVn:(i,label)=>'Appendix · Table 1 · data row '+i+' of 18 · '+label,
+capVn:(i,days,count,sd)=>'Row '+i+' also reads: average drying period '+days+' d; average number of drying periods '+count+'; average of standard deviation '+sd+' cm.',
+keyNote:n=>'18 rows, '+n+' different labels. This page keeps all 18 by position.',
+legend:'Green frame: the selected row. Orange frame: the other row with the same label.',
+legendPh:'Orange frame on the left: the other row with the same date and depth.',
+rowOption:(i,label,v)=>i+' · '+label+' · '+v+' cm',
+rowButton:(i,label)=>'Row '+i+' · '+label,
+questionLabel:'Question for the person who keeps the records',
+questionHint:'For these two sources, the question would go to the authors or the publisher. As of 16 December 2026, Ajita has not sent them any question. You can edit the text.',
+save:'Save the question with its source',
+saved:'Your browser was asked to save a .txt file.',
+emptyQ:'Type a question to save.',
+vnCaption:'Appendix Table 1, “Results of water management”, as copied into this page. Column names, season codes and number formats are as printed.',
+vnTitle:'An Giang · Results of water management',
+vnCite:'Source: JIRCAS website (https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf) (accessed on 2026/12/15). Created by Ajita based on Appendix Table 1 of the Climate Change Project (JIRCAS-CTU) workshop paper '+PAPER+', An Giang, February 28, 2019 (printed page 20, PDF page 21). The 18 rows of numbers and the column names were copied from that table. The layout, the row numbers, the notes and the drafted questions were added by Ajita and were not made by JIRCAS.',
+vnOpen:'Open PDF page 21 on the JIRCAS website',
+phTitle:'Philippines · Soil water potential workbook',
+phCite:'Source: Ting, T.-C., Schafer, S., Natividad, M., Henry, A., Eizenga, G. and Wang, D. (2026), '+DATASET+', version 1.0.0, Zenodo, https://doi.org/10.5281/zenodo.21539862. The DOI record at DataCite names the licence “Creative Commons Attribution 4.0 International”, https://creativecommons.org/licenses/by/4.0/legalcode (read 2026/12/15). Changes made: the values of the file soil_water_potential_IRRI.xlsx (3 sheets, 696 readings and 24 cells that say NA) were copied into this page without changing a value; Excel day numbers are shown as dates; the row numbers, the notes, the group mean and the drafted questions were added by Ajita.',
+phOpen:'Open the dataset record (DOI)',
+phCaption:'Dates are converted from Excel day numbers in column A (1900 date system). Amber: a cell that says NA. Green: a written 0.',
+phTableCaption:s=>'Sheet '+s+', as copied into this page. Plot columns are in kPa.',
+measurePh:a=>'Soil water potential · '+a,
+ctxPh:(plot,date,depth)=>plot+' · '+date+' · depth '+depth+' cm',
+riskNA:(m,mean,mean0)=>'Counted as 0, '+(m===1?'the cell that says NA':'the '+m+' cells that say NA')+' would move this mean from '+mean+' to '+mean0+' kPa.',
+keepNA:(n,total)=>'Keeps NA as written, leaves those cells out of the mean ('+n+' readings, not '+total+') and names the cells it left out.',
+riskZero:(mean,meanDrop)=>'Treated as an empty cell, this 0 would move the mean of its group from '+mean+' to '+meanDrop+' kPa.',
+keepZero:'Counts the written 0 as one reading. Whether 0 is a reading or stands for something else is a question for the authors.',
+riskTwin:(r,mean,dropped)=>'If this row were dropped as a repeat of row '+r+', the mean of this group would be '+dropped+' instead of '+mean+' kPa.',
+riskTwinSame:(r,mean)=>'If this row were dropped as a repeat of row '+r+', the mean of this group would still round to '+mean+' kPa.',
+keepTwin:(a,b)=>'Keeps rows '+a+' and '+b+' as written, counts both in the mean and drafts a question. Ask before dropping a row or changing a date.',
+twinNote:(r,v,plot)=>'Row '+r+' has the same date and depth and '+(v==='NA'?'says NA':'holds '+v+' kPa')+' for '+plot+'.',
+explNA:'This cell says NA. The page keeps the mark as written and leaves the cell out of the mean.',
+explZero:'The workbook holds a written 0. The page counts it as one reading.',
+explNum:'The DOI record describes this file as soil water potential data, measured using tensiometers in plots under non-continuously flooded (non-CF) conditions. Row 2 gives the unit, kPa, and column B the depth in cm. These are not water levels in a field tube.',
+qNA:(a,plot,date,depth)=>'Cell '+a+' says NA ('+plot+', '+date+', depth '+depth+' cm). Did the record keeper note why this cell has no number?',
+qTwin:(r,v,plot,a,b)=>' Row '+r+' has the same date and depth and '+(v==='NA'?'says NA':'holds '+v)+' for '+plot+'. Do rows '+a+' and '+b+' record the same visit?',
+qZero:(a,plot,date)=>'Cell '+a+' holds 0 for '+plot+' on '+date+'. Is this a reading of 0 kPa, or does 0 stand for something else?',
+qNum:(a,plot,date,depth)=>'Please confirm how to read cell '+a+' for '+plot+' on '+date+', and how readings at a depth of '+depth+' cm are handled in a summary.',
+placePh:(a,c,n)=>a+' · date in A'+n+' · depth in B'+n+' · plot in '+c+'1 · unit in '+c+'2',
+avg:v=>'Mean of the readings in this group, computed by this page · '+v+' kPa',
+avgNone:'No reading in this group',
+scope:(sheet,plot,depth,n,m)=>sheet+' · '+plot+' · '+depth+' cm · '+n+' readings, '+m+' cells that say NA',
+cellsSummary:'See the cells used',
+included:(sum,n,list)=>'Sum '+sum+' kPa divided by '+n+' readings. Each reading has equal weight. Cells: '+list+'.',
+includedNone:'This group has no reading.',
+excluded:list=>'Left out, because they say NA: '+list+'.',
+excludedNone:'Every cell in this group holds a number.',
+thRow:'Row',thDate:'A · Date',thDepth:'B · Depth (cm)',
+cellLabel:(a,plot,raw)=>a+' · '+plot+' · '+raw+(raw==='NA'?'':' kPa'),
+verifyH:'Compare the original file on this computer',
+verifyP:'This page does not include the source files themselves, only the values copied from them. Download the file from its publisher, then choose it here. The page computes the file’s SHA-256 on this computer and compares it with the fingerprint of the copy these values were taken from.',
+fileLine:(f,size)=>f+' · '+size+' bytes',
+chooseFile:'Choose a file to compare',
+stSize:'The chosen file has a different size from the reference copy.',
+stBusy:'Computing SHA-256…',
+stOk:'The chosen file has the same SHA-256 as the reference copy.',
+stBad:'The SHA-256 differs from the reference copy, although the size is the same.',
+stErr:'The file could not be checked. Open it again on this computer, or use a browser that supports SHA-256.',
+verifySummary:'See the SHA-256 and what the comparison covers',
+verifyDetails:'The fingerprint says whether the chosen file equals, byte for byte, the copy these values were taken from. It says nothing about whether the copied rows, or this page’s reading of them, are right: check those against the document itself. The two sources are separate studies.',
+limitsH:'What this page does not do',
+limits:['It does not judge the studies, the data or anyone’s work. A repeated label is a point to ask about, not a conclusion.','It does not open your records. The only file it reads is one you choose for the fingerprint comparison, and it reads that file on this computer.','It makes no network request by itself. Links to the sources open only when you click them.','It does not replace the sources. The values were copied in, then compared by program with the two files whose fingerprints this page shows; the published documents stay the reference.','It does not speak for the authors or publishers of the sources. They took no part in making this page and, as of 16 December 2026, have not reviewed it.'],
+foot:'Made by one founder working with AI coding tools. Sources and how they are cited:',
+txtFile:'Reference file',txtHash:'Reference SHA-256'
+},
+vi:{
+title:'Ajita · Con số này đến từ đâu?',
+crumb:' / Sổ sách ruộng lúa',
+tagline:'Trang thử · hai nguồn công khai · chạy ngay trong trình duyệt',
+lang:'English',
+h1:'Con số này đến từ đâu?',
+lead:'Khi sổ sách đồng ruộng được tổng hợp hoặc chuyển sang phần mềm khác, các dòng trùng nhãn có thể bị gộp, ô ghi NA có thể bị tính là 0, số 0 ghi rõ có thể bị bỏ. Ở trang thử này, hai nguồn số liệu lúa đã công bố đứng thay cho sổ sách riêng của một hợp tác xã. Hãy chọn một thẻ để đi từ một con số về đúng dòng của nó, rồi tới câu hỏi gửi người giữ sổ.',
+tourLabel:'Ba chỗ nên xem',
+card1Tag:'An Giang · bảng in',
+card1Title:'Hai dòng, một nhãn',
+card1Desc:(label,a,b)=>'Dòng 3 và dòng 9 cùng ghi '+label+': '+a+' cm và '+b+' cm. Danh sách lấy nhãn làm khoá chỉ giữ được một dòng.',
+card2Tag:'Philippines · sổ Excel',
+card2Title:'Hai ô ghi NA',
+card2Desc:(plot,depth,n,total)=>'Trang tính 2024DS, ô C25 và C26. Trung bình của '+plot+' ở độ sâu '+depth+' cm dùng '+n+' số đo, không phải '+total+'.',
+card3Tag:'Philippines · sổ Excel',
+card3Title:'Một số 0 được ghi rõ',
+card3Desc:'Trang tính 2024WS, ô E4 ghi 0 kPa. Trang này coi đó là một lần đo.',
+navLabel:'Chọn nguồn',
+readingLabel:'Đọc và hỏi lại',
+sourceLabel:'Chỗ trong nguồn',
+tabVn:'An Giang · 18 dòng',
+tabPh:'Philippines · 720 ô',
+seasonLabel:'Dòng trong bảng kết quả theo vụ',
+toCF:'Xem dòng ngập liên tục (CF)',
+toFAWD:'Xem dòng FAWD',
+dupDefault:'Tới hai dòng trùng nhãn',
+dupOther:'Xem dòng trùng nhãn còn lại',
+sheet:'Trang tính',plot:'Thửa',line:'Dòng',
+measureVn:'Mực nước trung bình theo vụ',
+method:{FAWD:'FAWD, tưới ngập khô xen kẽ theo cách của nông dân',CF:'CF, giữ ngập liên tục'},
+ctxVn:(label,m)=>label+' như bản in · '+m,
+riskHead:'Nếu xử lý theo cách khác',
+keepHead:'Trang này làm gì',
+riskDup:(n,a,b,va,vb)=>'Một danh sách lấy nhãn làm khoá chỉ chứa được '+n+' trong 18 dòng. Trong hai dòng '+a+' và '+b+' ('+va+' cm và '+vb+' cm), một dòng sẽ bị bỏ.',
+keepDup:(a,b)=>'Giữ đủ 18 dòng theo vị trí, đóng khung dòng '+a+' và dòng '+b+', và soạn sẵn một câu hỏi. Hãy hỏi lại trước khi ghép hai dòng hoặc sửa năm.',
+pointer:'Cũng trong phần Phụ lục, Bảng 3 và Bảng 4 (trang PDF 22) in vụ thứ hai là 2015 Su-Au; Bảng 7 và Bảng 9 (trang PDF 23 và 24) in là 2016 Su-Au, giống bảng này. Tính đến 16/12/2026, Ajita chưa hỏi tác giả hay nơi công bố. Một nhãn lặp là một điểm để hỏi, không phải kết luận.',
+reasonSingle:'Bảng này cho một số trung bình cho mỗi vụ và mỗi cách quản lý nước. Báo cáo ghi mực nước được đo từ ngày gieo tới ngày thu hoạch bằng ống đo nước ngoài ruộng, tại ba vị trí ở mỗi khu thí nghiệm; muốn xem từng lần đo thì cần sổ ghi của các lần đo đó.',
+qDup:(a,b,label)=>'Dòng '+a+' và dòng '+b+' của Bảng 1 phần Phụ lục cùng ghi '+label+'. Mỗi dòng thuộc vụ nào, và dựa vào đâu để phân biệt?',
+qSingle:(v,label)=>'Những điểm đo và ngày đo nào cho ra mức trung bình '+v+' cm của '+label+'? Tôi xem các dòng đó ở đâu?',
+placeVn:(i,label)=>'Phụ lục · Bảng 1 · dòng dữ liệu '+i+' trên 18 · '+label,
+capVn:(i,days,count,sd)=>'Dòng '+i+' còn ghi: thời gian khô trung bình '+days+' ngày; số đợt khô trung bình '+count+'; độ lệch chuẩn trung bình '+sd+' cm.',
+keyNote:n=>'18 dòng, '+n+' nhãn khác nhau. Trang này giữ đủ 18 dòng theo vị trí.',
+legend:'Khung xanh lá: dòng đang chọn. Khung cam: dòng còn lại mang cùng nhãn.',
+legendPh:'Khung cam bên trái: dòng còn lại có cùng ngày và cùng độ sâu.',
+rowOption:(i,label,v)=>i+' · '+label+' · '+v+' cm',
+rowButton:(i,label)=>'Dòng '+i+' · '+label,
+questionLabel:'Câu hỏi gửi người giữ sổ',
+questionHint:'Với hai nguồn này, câu hỏi sẽ gửi tới tác giả hoặc nơi công bố. Tính đến 16/12/2026, Ajita chưa gửi họ câu hỏi nào. Bạn có thể sửa câu chữ.',
+save:'Lưu câu hỏi kèm nguồn',
+saved:'Đã chuyển một tệp .txt cho trình duyệt lưu.',
+emptyQ:'Hãy nhập câu hỏi rồi lưu.',
+vnCaption:'Bảng 1 phần Phụ lục, “Results of water management”, chép lại vào trang này. Tên cột, mã vụ và cách viết số giữ như bản in.',
+vnTitle:'An Giang · Kết quả quản lý nước',
+vnCite:'Nguồn: trang web JIRCAS (https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf) (truy cập ngày 15/12/2026). Ajita lập bảng này dựa trên Bảng 1 phần Phụ lục của tài liệu hội thảo Dự án Biến đổi khí hậu (JIRCAS-CTU) '+PAPER+', An Giang, 28/02/2019 (trang in 20, trang PDF 21). 18 dòng số và tên cột được chép từ bảng đó. Cách trình bày, số thứ tự dòng, ghi chú và câu hỏi soạn sẵn do Ajita thêm, không do JIRCAS làm.',
+vnOpen:'Mở trang 21 của PDF trên trang web JIRCAS',
+phTitle:'Philippines · Sổ đo thế nước trong đất',
+phCite:'Nguồn: Ting, T.-C., Schafer, S., Natividad, M., Henry, A., Eizenga, G. và Wang, D. (2026), '+DATASET+', phiên bản 1.0.0, Zenodo, https://doi.org/10.5281/zenodo.21539862. Bản ghi DOI ở DataCite ghi giấy phép “Creative Commons Attribution 4.0 International”, https://creativecommons.org/licenses/by/4.0/legalcode (đọc ngày 15/12/2026). Phần đã đổi: các giá trị của tệp soil_water_potential_IRRI.xlsx (3 trang tính, 696 số đo và 24 ô ghi NA) được chép vào trang này, không đổi giá trị nào; số ngày của Excel được hiện thành ngày tháng; số thứ tự dòng, ghi chú, số trung bình theo nhóm và câu hỏi soạn sẵn do Ajita thêm.',
+phOpen:'Mở bản ghi bộ dữ liệu (DOI)',
+phCaption:'Ngày được đổi từ số ngày của Excel ở cột A (hệ ngày 1900). Màu hổ phách: ô ghi NA. Màu xanh lá: số 0 ghi rõ.',
+phTableCaption:s=>'Trang tính '+s+', chép lại vào trang này. Các cột thửa dùng đơn vị kPa.',
+measurePh:a=>'Thế nước trong đất · '+a,
+ctxPh:(plot,date,depth)=>plot+' · '+date+' · độ sâu '+depth+' cm',
+riskNA:(m,mean,mean0)=>'Nếu '+m+' ô ghi NA bị tính là 0, trung bình này sẽ đổi từ '+mean+' thành '+mean0+' kPa.',
+keepNA:(n,total)=>'Giữ nguyên chữ NA, để các ô đó ngoài phép tính trung bình ('+n+' số đo, không phải '+total+') và nêu tên các ô đã để ngoài.',
+riskZero:(mean,meanDrop)=>'Nếu bị coi là ô trống, số 0 này sẽ đổi trung bình của nhóm từ '+mean+' thành '+meanDrop+' kPa.',
+keepZero:'Coi số 0 ghi rõ là một lần đo. Số 0 là một lần đo hay là ký hiệu cho điều khác thì cần hỏi các tác giả.',
+riskTwin:(r,mean,dropped)=>'Nếu dòng này bị bỏ vì coi là chép lặp của dòng '+r+', trung bình của nhóm sẽ là '+dropped+' thay vì '+mean+' kPa.',
+riskTwinSame:(r,mean)=>'Nếu dòng này bị bỏ vì coi là chép lặp của dòng '+r+', trung bình của nhóm vẫn làm tròn thành '+mean+' kPa.',
+keepTwin:(a,b)=>'Giữ nguyên dòng '+a+' và dòng '+b+', tính cả hai vào trung bình và soạn sẵn một câu hỏi. Hãy hỏi lại trước khi bỏ một dòng hoặc sửa ngày.',
+twinNote:(r,v,plot)=>'Dòng '+r+' có cùng ngày và cùng độ sâu, '+(v==='NA'?'ghi NA':'ghi '+v+' kPa')+' cho '+plot+'.',
+explNA:'Ô này ghi NA. Trang này giữ nguyên ký hiệu và để ô ngoài phép tính trung bình.',
+explZero:'Sổ ghi rõ số 0. Trang này coi đó là một lần đo.',
+explNum:'Bản ghi DOI mô tả tệp này là số liệu thế nước trong đất, đo bằng tensiometer ở các thửa không giữ ngập liên tục (non-CF). Tensiometer là dụng cụ đo sức hút nước của đất. Dòng 2 ghi đơn vị kPa, cột B ghi độ sâu tính bằng cm. Đây không phải mực nước trong ống đo ngoài ruộng.',
+qNA:(a,plot,date,depth)=>'Ô '+a+' ghi NA ('+plot+', ngày '+date+', độ sâu '+depth+' cm). Người giữ sổ có ghi lý do ô này không có số không?',
+qTwin:(r,v,plot,a,b)=>' Dòng '+r+' có cùng ngày và cùng độ sâu, '+(v==='NA'?'ghi NA':'ghi '+v)+' cho '+plot+'. Dòng '+a+' và dòng '+b+' có ghi cùng một lần đo không?',
+qZero:(a,plot,date)=>'Ô '+a+' ghi 0 cho '+plot+' ngày '+date+'. Đây là một lần đo bằng 0 kPa, hay số 0 là ký hiệu cho điều khác?',
+qNum:(a,plot,date,depth)=>'Xin xác nhận cách đọc ô '+a+' của '+plot+' ngày '+date+', và cách xử lý số đo ở độ sâu '+depth+' cm khi tổng hợp.',
+placePh:(a,c,n)=>a+' · ngày ở A'+n+' · độ sâu ở B'+n+' · thửa ở '+c+'1 · đơn vị ở '+c+'2',
+avg:v=>'Trung bình các số đo trong nhóm, do trang này tính · '+v+' kPa',
+avgNone:'Nhóm này không có số đo',
+scope:(sheet,plot,depth,n,m)=>sheet+' · '+plot+' · '+depth+' cm · '+n+' số đo, '+m+' ô ghi NA',
+cellsSummary:'Xem các ô dùng để tính',
+included:(sum,n,list)=>'Tổng '+sum+' kPa chia cho '+n+' lần đo. Mỗi lần đo có trọng số bằng nhau. Các ô: '+list+'.',
+includedNone:'Nhóm này không có số đo.',
+excluded:list=>'Để ngoài, vì ghi NA: '+list+'.',
+excludedNone:'Mọi ô trong nhóm đều có số.',
+thRow:'Dòng',thDate:'A · Ngày',thDepth:'B · Độ sâu (cm)',
+cellLabel:(a,plot,raw)=>a+' · '+plot+' · '+raw+(raw==='NA'?'':' kPa'),
+verifyH:'Đối chiếu tệp gốc trên máy này',
+verifyP:'Trang này không kèm tệp nguồn, chỉ chứa các giá trị đã chép từ tệp. Hãy tải tệp từ nơi công bố rồi chọn tệp ở đây. Trang này tính SHA-256 của tệp ngay trên máy và so với vân tay của bản mà các giá trị được chép ra.',
+fileLine:(f,size)=>f+' · '+size+' byte',
+chooseFile:'Chọn tệp để đối chiếu',
+stSize:'Tệp đã chọn khác kích thước với bản tham chiếu.',
+stBusy:'Đang tính SHA-256…',
+stOk:'Tệp đã chọn có cùng SHA-256 với bản tham chiếu.',
+stBad:'SHA-256 khác bản tham chiếu, dù kích thước trùng nhau.',
+stErr:'Chưa kiểm được tệp. Hãy mở lại tệp trên máy này, hoặc dùng trình duyệt hỗ trợ SHA-256.',
+verifySummary:'Xem SHA-256 và phạm vi của phép so',
+verifyDetails:'Vân tay cho biết tệp đã chọn có trùng từng byte với bản mà các giá trị được chép ra hay không. Nó không cho biết các dòng chép lại, hay cách trang này đọc chúng, có đúng không: hãy đối chiếu với chính tài liệu. Hai nguồn là hai nghiên cứu riêng biệt.',
+limitsH:'Trang này không làm gì',
+limits:['Không phán xét nghiên cứu, số liệu hay công việc của ai. Một nhãn lặp là một điểm để hỏi, không phải kết luận.','Không mở sổ sách của bạn. Tệp duy nhất trang đọc là tệp bạn chọn để so vân tay, và trang đọc nó ngay trên máy này.','Tự nó không gửi yêu cầu mạng nào. Liên kết tới nguồn chỉ mở khi bạn bấm.','Không thay cho nguồn. Các giá trị được chép lại, rồi so bằng chương trình với hai tệp có vân tay hiện trên trang này; tài liệu đã công bố vẫn là bản tham chiếu.','Không nói thay tác giả hay nơi công bố nguồn. Họ không tham gia làm trang này và, tính đến 16/12/2026, chưa xem xét trang này.'],
+foot:'Do một nhà sáng lập làm cùng các công cụ lập trình AI. Nguồn và cách ghi nguồn:',
+txtFile:'Tệp tham chiếu',txtHash:'SHA-256 tham chiếu'
+}
+};
+let lang='en',current='vn',rowIndex=2,activeSheet='2024DS',column='C',line=3,checkVersion=0,lastUrl='',lastStatus=['',''];
+const userNotes=new Map();
+let template='';
+const el=id=>document.getElementById(id);
+const put=(id,text)=>{el(id).textContent=text};
+const toggle=(id,show)=>{el(id).hidden=!show};
+const t=(key,...args)=>{const v=T[lang][key];return typeof v==='function'?v(...args):v};
+const num=raw=>{const s=String(raw).replace('-','−');return lang==='vi'?s.replace('.',','):s};
+const fix2=x=>num((Math.round(x*100)/100).toFixed(2));
+const grouped=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='vi'?'.':',');
+const dateFor=serial=>{const iso=new Date(Math.round((Number(serial)-25569)*86400000)).toISOString().slice(0,10);return lang==='vi'?iso.split('-').reverse().join('/'):iso};
+const labelOf=r=>r[0]+' '+r[1]+' · '+r[2];
+const otherOf=i=>rows.findIndex((r,k)=>k!==i&&r[0]===rows[i][0]&&r[1]===rows[i][1]&&r[2]===rows[i][2]);
+const noteKey=()=>current==='vn'?'vn|'+rowIndex:'ph|'+activeSheet+'!'+column+line;
+const labelCount=new Set(rows.map(labelOf)).size;
+const shape=cells=>({cols:Object.keys(cells).filter(k=>/^[C-Z]1$/.test(k)).map(k=>k[0]),lines:Object.keys(cells).filter(k=>/^A\d+$/.test(k)&&Number(k.slice(1))>2).map(k=>Number(k.slice(1)))});
+const twinsOf=(sheet,n)=>{const cells=book[sheet];return shape(cells).lines.filter(k=>k!==n&&cells['A'+k]===cells['A'+n]&&cells['B'+k]===cells['B'+n])};
+function groupOf(sheet,c,n){
+  const cells=book[sheet],depth=cells['B'+n];
+  const keys=Object.keys(cells).filter(k=>k[0]===c&&Number(k.slice(1))>2&&cells['B'+k.slice(1)]===depth);
+  const used=keys.filter(k=>cells[k]!=='NA');
+  return {keys,used,missing:keys.filter(k=>cells[k]==='NA'),sum:used.reduce((total,k)=>total+Number(cells[k]),0)};
+}
+function reveal(){
+  const r=el('interpretation').getBoundingClientRect();
+  if(r.top<0||r.bottom>window.innerHeight)el('interpretation').scrollIntoView({block:'nearest'});
+}
+function keepInBox(node,sideways,mate){
+  const box=el('tableBox'),r=box.getBoundingClientRect(),c=node.getBoundingClientRect();
+  const head=box.querySelector('thead').getBoundingClientRect().height;
+  let top=c.top,bottom=c.bottom;
+  if(mate){
+    const m=mate.getBoundingClientRect();
+    if(Math.max(bottom,m.bottom)-Math.min(top,m.top)<=box.clientHeight-head){top=Math.min(top,m.top);bottom=Math.max(bottom,m.bottom)}
+  }
+  if(top<r.top+head||bottom>r.bottom)box.scrollTop+=top-r.top-head-(box.clientHeight-head-(bottom-top))/2;
+  if(sideways&&(c.left<r.left||c.right>r.right))box.scrollLeft+=c.left-r.left-(box.clientWidth-c.width)/2;
+}
+function syncCards(){
+  const v=current==='ph'?book[activeSheet][column+line]:'';
+  el('card1').setAttribute('aria-pressed',String(current==='vn'&&(rowIndex===2||rowIndex===8)));
+  el('card2').setAttribute('aria-pressed',String(current==='ph'&&activeSheet==='2024DS'&&column==='C'&&(line===25||line===26)));
+  el('card3').setAttribute('aria-pressed',String(v==='0'));
+}
+function showReading(o){
+  put('measure',o.measure);
+  put('value',o.value);
+  put('context',o.context);
+  put('reason',o.reason||'');
+  toggle('reason',!!o.reason);
+  put('riskText',o.risk||'');
+  put('keepText',o.keep||'');
+  toggle('boxes',!!o.risk);
+  put('pointer',o.pointer||'');
+  toggle('pointer',!!o.pointer);
+  put('place',o.place);
+  put('announce',o.value+' · '+o.context);
+  template=o.question;
+  el('question').value=userNotes.has(noteKey())?userNotes.get(noteKey()):o.question;
+  put('saved','');
+  syncCards();
+}
+el('question').oninput=()=>{
+  const v=el('question').value;
+  if(v===template)userNotes.delete(noteKey());else userNotes.set(noteKey(),v);
+  put('saved','');
+};
+function drawVnTable(){
+  const table=document.createElement('table');
+  table.id='vnTable';
+  table.createCaption().textContent=t('vnCaption');
+  const top=table.createTHead().insertRow();
+  for(const name of HEAD){const th=document.createElement('th');th.scope='col';th.textContent=name;top.append(th)}
+  const body=table.createTBody();
+  rows.forEach((r,i)=>{
+    const tr=body.insertRow();
+    tr.id='vnRow'+(i+1);
+    const th=document.createElement('th');
+    th.scope='row';
+    const b=document.createElement('button');
+    b.type='button';
+    b.tabIndex=i===rowIndex?0:-1;
+    b.textContent=String(i+1);
+    b.setAttribute('aria-label',t('rowButton',i+1,labelOf(r)));
+    th.append(b);
+    tr.append(th);
+    [r[0]+' '+r[1],r[2],r[3],r[4],r[5],r[6]].forEach((v,k)=>{const td=tr.insertCell();td.textContent=v;if(k<2)td.className='txt'});
+    tr.onclick=()=>{chooseRow(i);reveal()};
+  });
+  el('tableBox').replaceChildren(table);
+}
+function fillSeason(){
+  el('season').replaceChildren();
+  rows.forEach((r,i)=>el('season').add(new Option(t('rowOption',i+1,labelOf(r),num(r[5])),String(i))));
+}
+function chooseRow(index){
+  rowIndex=index;
+  el('season').value=String(index);
+  const [year,term,method,days,count,level,sd]=rows[index];
+  const label=labelOf(rows[index]);
+  const other=otherOf(index);
+  const repeated=other!==-1;
+  const a=Math.min(index,other)+1,b=Math.max(index,other)+1;
+  showReading({
+    measure:t('measureVn'),
+    value:num(level)+' cm',
+    context:t('ctxVn',year+' '+term,t('method')[method]),
+    reason:repeated?'':t('reasonSingle'),
+    risk:repeated?t('riskDup',labelCount,a,b,num(rows[a-1][5]),num(rows[b-1][5])):'',
+    keep:repeated?t('keepDup',a,b):'',
+    pointer:repeated?t('pointer'):'',
+    question:repeated?t('qDup',a,b,label):t('qSingle',num(level),label),
+    place:t('placeVn',index+1,label)
+  });
+  Array.from(el('tableBox').querySelectorAll('tbody tr')).forEach((tr,i)=>{
+    tr.classList.toggle('selected',i===index);
+    tr.classList.toggle('pair',i===other);
+    const button=tr.querySelector('button');
+    button.tabIndex=i===index?0:-1;
+    if(i===index)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+  });
+  keepInBox(el('vnRow'+(index+1)),false,repeated?el('vnRow'+(other+1)):null);
+  put('duplicate',repeated?t('dupOther'):t('dupDefault'));
+  el('duplicate').onclick=()=>chooseRow(repeated?other:2);
+  put('compare',method==='FAWD'?t('toCF'):t('toFAWD'));
+  put('caption',t('capVn',index+1,num(days),num(count),num(sd)));
+  put('keyNote',t('keyNote',labelCount));
+  put('legend',t('legend'));
+  toggle('legend',repeated);
+}
+el('season').onchange=e=>chooseRow(Number(e.target.value));
+el('compare').onclick=()=>chooseRow(rowIndex%2===0?rowIndex+1:rowIndex-1);
+function drawSheet(){
+  const cells=book[activeSheet];
+  const {cols,lines}=shape(cells);
+  el('tab').value=activeSheet;
+  el('plot').replaceChildren();
+  el('line').replaceChildren();
+  for(const c of cols)el('plot').add(new Option(cells[c+1],c));
+  const table=document.createElement('table');
+  table.id='phTable';
+  table.dataset.sheet=activeSheet;
+  table.dataset.lang=lang;
+  table.createCaption().textContent=t('phTableCaption',activeSheet);
+  const top=table.createTHead().insertRow();
+  const header=(tr,label,scope)=>{const th=document.createElement('th');th.scope=scope;th.textContent=label;tr.append(th)};
+  for(const name of [t('thRow'),t('thDate'),t('thDepth'),...cols.map(c=>c+' · '+cells[c+1])])header(top,name,'col');
+  const body=table.createTBody();
+  for(const n of lines){
+    el('line').add(new Option(t('line')+' '+n,String(n)));
+    const tr=body.insertRow();
+    header(tr,String(n),'row');
+    header(tr,dateFor(cells['A'+n]),'row');
+    header(tr,cells['B'+n],'row');
+    for(const c of cols){
+      const b=document.createElement('button');
+      const raw=cells[c+n];
+      b.type='button';
+      b.textContent=raw;
+      b.id='cell'+c+n;
+      b.tabIndex=-1;
+      b.setAttribute('aria-label',t('cellLabel',activeSheet+'!'+c+n,cells[c+1],raw));
+      b.classList.toggle('na',raw==='NA');
+      b.classList.toggle('zero',raw==='0');
+      b.onclick=()=>{pickCell(activeSheet,c,n);reveal()};
+      tr.insertCell().append(b);
+    }
+  }
+  el('tableBox').replaceChildren(table);
+}
+function showCalculation(g,plot,depth){
+  put('average',g.used.length?t('avg',fix2(g.sum/g.used.length)):t('avgNone'));
+  put('scope',t('scope',activeSheet,plot,depth,g.used.length,g.missing.length));
+  put('included',g.used.length?t('included',num(g.sum),g.used.length,g.used.join(', ')):t('includedNone'));
+  put('excluded',g.missing.length?t('excluded',g.missing.join(', ')):t('excludedNone'));
+}
+function pickCell(sheet,c,n){
+  activeSheet=sheet;
+  column=c;
+  line=n;
+  const shown=el('phTable');
+  if(!shown||shown.dataset.sheet!==activeSheet||shown.dataset.lang!==lang)drawSheet();
+  el('plot').value=c;
+  el('line').value=String(n);
+  const cells=book[sheet],value=cells[c+n],plot=cells[c+1],depth=cells['B'+n],date=dateFor(cells['A'+n]);
+  const g=groupOf(sheet,c,n);
+  showCalculation(g,plot,depth);
+  const address=sheet+'!'+c+n;
+  const mean=g.used.length?g.sum/g.used.length:0;
+  const asNA=value==='NA'&&g.used.length>0;
+  const asZero=value==='0'&&g.used.length>1;
+  const twins=twinsOf(sheet,n),twin=twins.length?twins[0]:0;
+  const twinShown=!twin?'':cells[c+twin]==='NA'?'NA':num(cells[c+twin]);
+  const asTwin=twin>0&&!asZero&&value!=='NA'&&cells[c+twin]!=='NA'&&g.used.length>1;
+  const dropped=asTwin?(g.sum-Number(value))/(g.used.length-1):0;
+  const low=Math.min(n,twin),high=Math.max(n,twin);
+  showReading({
+    measure:t('measurePh',address),
+    value:value==='NA'?'NA':num(value)+' kPa',
+    context:t('ctxPh',plot,date,depth),
+    reason:[asNA||asZero||asTwin?'':value==='NA'?t('explNA'):value==='0'?t('explZero'):t('explNum'),twin?t('twinNote',twin,twinShown,plot):''].filter(Boolean).join(' '),
+    risk:asNA?t('riskNA',g.missing.length,fix2(mean),fix2(g.sum/g.keys.length)):asZero?t('riskZero',fix2(mean),fix2(g.sum/(g.used.length-1))):asTwin?(fix2(dropped)===fix2(mean)?t('riskTwinSame',twin,fix2(mean)):t('riskTwin',twin,fix2(mean),fix2(dropped))):'',
+    keep:asNA?t('keepNA',g.used.length,g.keys.length):asZero?t('keepZero'):asTwin?t('keepTwin',low,high):'',
+    question:(value==='NA'?t('qNA',address,plot,date,depth):value==='0'?t('qZero',address,plot,date):t('qNum',address,plot,date,depth))+(twin?t('qTwin',twin,twinShown,plot,low,high):''),
+    place:t('placePh',address,c,n)
+  });
+  el('cellsBox').open=value==='NA';
+  const prev=el('tableBox').querySelector('[aria-current=true]');
+  if(prev){prev.removeAttribute('aria-current');prev.tabIndex=-1;prev.closest('tr').classList.remove('selected')}
+  const selected=el('cell'+c+n);
+  selected.setAttribute('aria-current','true');
+  selected.tabIndex=0;
+  selected.closest('tr').classList.add('selected');
+  for(const tr of el('tableBox').querySelectorAll('tr.pair'))tr.classList.remove('pair');
+  for(const k of twins)el('cell'+c+k).closest('tr').classList.add('pair');
+  put('legend',t('legendPh'));
+  toggle('legend',twins.length>0);
+  keepInBox(selected,true,twin?el('cell'+c+twin).closest('tr'):null);
+  put('caption',t('phCaption'));
+}
+for(const key of Object.keys(book))el('tab').add(new Option(key,key));
+el('tab').onchange=e=>pickCell(e.target.value,'C',3);
+el('plot').onchange=e=>pickCell(activeSheet,e.target.value,line);
+el('line').onchange=e=>pickCell(activeSheet,column,Number(e.target.value));
+el('tableBox').onkeydown=e=>{
+  const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(!step||e.target.tagName!=='BUTTON')return;
+  if(current==='vn'){
+    const i=rowIndex+step[1];
+    if(!step[1]||i<0||i>=rows.length)return;
+    e.preventDefault();
+    chooseRow(i);
+    el('vnRow'+(i+1)).querySelector('button').focus();
+    return;
+  }
+  const {cols,lines}=shape(book[activeSheet]);
+  const ci=cols.indexOf(column)+step[0],li=lines.indexOf(line)+step[1];
+  if(ci<0||ci>=cols.length||li<0||li>=lines.length)return;
+  e.preventDefault();
+  pickCell(activeSheet,cols[ci],lines[li]);
+  el('cell'+cols[ci]+lines[li]).focus();
+};
+function result(state,key){
+  lastStatus=[state,key];
+  el('hashStatus').dataset.result=state;
+  put('hashStatus',key?t(key):'');
+}
+function showSource(key,keep){
+  current=key;
+  const source=SRC[key];
+  for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.dataset.page===key));
+  toggle('vnPick',key==='vn');
+  toggle('vnShort',key==='vn');
+  toggle('phPick',key==='ph');
+  toggle('calculation',key==='ph');
+  toggle('keyNote',key==='vn');
+  if(key==='ph')toggle('legend',false);
+  put('sourceTitle',t(key+'Title'));
+  put('cite',t(key+'Cite'));
+  put('remote',t(key+'Open')+' ↗');
+  el('remote').href=source.url;
+  put('hash',source.hash);
+  put('fileName',t('fileLine',source.file,grouped(source.size)));
+  if(!keep){checkVersion++;result('','')}
+  if(key==='vn'){drawVnTable();chooseRow(rowIndex)}
+  else{drawSheet();pickCell(activeSheet,column,line)}
+}
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>showSource(button.dataset.page,button.dataset.page===current);
+el('card1').onclick=()=>{rowIndex=2;showSource('vn',current==='vn');reveal()};
+el('card2').onclick=()=>{activeSheet='2024DS';column='C';line=25;showSource('ph',current==='ph');reveal()};
+el('card3').onclick=()=>{activeSheet='2024WS';column='E';line=4;showSource('ph',current==='ph');reveal()};
+el('file').onchange=async event=>{
+  const version=++checkVersion,source=SRC[current],file=event.target.files[0];
+  event.target.value='';
+  if(!file)return result('','');
+  if(file.size!==source.size)return result('bad','stSize');
+  result('busy','stBusy');
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    if(version!==checkVersion)return;
+    const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+    if(actual===source.hash)result('ok','stOk');
+    else result('bad','stBad');
+  }catch{if(version===checkVersion)result('bad','stErr')}
+};
+el('save').onclick=()=>{
+  const source=SRC[current],question=el('question').value.trim();
+  if(!question){put('saved',t('emptyQ'));el('question').focus();return}
+  const lines=[question,'',el('sourceTitle').textContent,el('place').textContent,el('context').textContent,
+    el('measure').textContent+' · '+el('value').textContent,t('txtFile')+' · '+source.file,t('txtHash')+' · '+source.hash,source.url];
+  if(current==='ph')lines.push('',el('average').textContent,el('scope').textContent,el('included').textContent,el('excluded').textContent);
+  lines.push('',el('cite').textContent);
+  if(lastUrl)URL.revokeObjectURL(lastUrl);
+  lastUrl=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=lastUrl;
+  link.download='question_'+(current==='vn'?'table1_row_'+(rowIndex+1):activeSheet+'_'+column+line)+'.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  put('saved',t('saved'));
+};
+function setLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.title=t('title');
+  for(const id of ['crumb','tagline','lang','h1','lead','tourLabel','card1Tag','card1Title','card2Tag','card2Title','card3Tag','card3Title','card3Desc','tabVn','tabPh','seasonLabel','riskHead','keepHead','questionLabel','questionHint','save','cellsSummary','verifyH','verifyP','chooseFile','verifySummary','verifyDetails','limitsH'])put(id,t(id));
+  put('card1Desc',t('card1Desc',labelOf(rows[2]),num(rows[2][5]),num(rows[8][5])));
+  const g=groupOf('2024DS','C',25);
+  put('card2Desc',t('card2Desc',book['2024DS'].C1,book['2024DS'].B25,g.used.length,g.keys.length));
+  put('tabLabel',t('sheet'));
+  put('plotLabel',t('plot'));
+  put('lineLabel',t('line'));
+  put('foot',t('foot')+(el('srcLink')?' ':' SOURCES.md'));
+  put('build',BUILD);
+  el('nav').setAttribute('aria-label',t('navLabel'));
+  el('reading').setAttribute('aria-label',t('readingLabel'));
+  el('sourcePanel').setAttribute('aria-label',t('sourceLabel'));
+  el('file').setAttribute('aria-label',t('chooseFile'));
+  el('lang').setAttribute('lang',lang==='en'?'vi':'en');
+  el('limits').replaceChildren(...t('limits').map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  fillSeason();
+  showSource(current,true);
+  result(lastStatus[0],lastStatus[1]);
+}
+el('lang').onclick=()=>setLang(lang==='en'?'vi':'en');
+setLang('en');
+</script>
+</body>
+</html>
