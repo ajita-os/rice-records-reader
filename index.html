@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>Ajita · Where does this number come from?</title>
+<title>Rice Records Reader · an Ajita checker demo</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#173d36;--dark:#0a594b;--line:#cdd7cf;--muted:#47635a;--warm:#fbf9f2;--yellow:#f5dfa2;--wash:#e3eee8;--amber:#be7506}
@@ -17,7 +17,7 @@ header,footer{justify-content:space-between;padding:17px 0;font-size:14px;color:
 header{border-bottom:1px solid var(--line)}
 header strong{font:700 29px/1 Georgia,serif;letter-spacing:-1.6px;color:var(--ink)}
 h1,h2,h3,p,ol{margin:0}
-h1{font:600 clamp(29px,3.3vw,43px)/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-1.3px;margin:24px 0 10px}
+h1{font:600 clamp(27px,3.1vw,40px)/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-1.1px;margin:0 0 10px}
 h2{font-size:19px;line-height:1.35}
 .lead{max-width:900px;margin-bottom:18px;color:#345349}
 button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
@@ -28,10 +28,33 @@ button:hover,.file:hover,.action:hover{background:var(--wash)}
 .file:focus-within{outline:3px solid #cb7703;outline-offset:3px}
 #vnTable th button:focus-visible,#phTable td button:focus-visible{outline-offset:-3px}
 .tour{font-size:14px;font-weight:650;color:var(--muted);margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--dark);background:var(--wash);padding:3px 10px;border-radius:999px;margin:20px 0 8px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.how-item{background:#ffffff;border:1px solid var(--line);border-left:4px solid var(--dark);border-radius:8px;padding:10px 12px;font-size:14px;color:#27463d;line-height:1.42}
+.how-item strong{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.whybox{margin:22px 0 8px}
+.whybox h2{font-size:19px;margin-bottom:6px}
+.whybox .sub{margin-bottom:12px}
+.whybox .whylead{margin:0 0 12px;max-width:920px;color:#27463d}
+.whybox .end{margin:14px 0 0;color:var(--ink)}
+.whybox .note{margin:10px 0 0;font-size:13px}
+.facts .how-item{border-left-color:#b4530a;padding:12px 14px}
+.facts b{display:block;font:normal 27px/1.2 Georgia,serif;letter-spacing:-.4px;color:#8a3d06;margin-bottom:5px}
+.thesis{max-width:980px;margin:0 0 22px;color:var(--ink)}
+.thesis a{font-weight:600}
+@media(max-width:850px){.whytbl tr td:nth-child(n){width:100%}.whytbl td[data-h]::before{content:attr(data-h);display:block;font-size:12px;font-weight:650;color:var(--muted)}}
+.whytbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px;text-align:left}
+.whytbl th{background:var(--ink);color:#fff;padding:9px 11px;font-weight:650;font-size:13px;text-align:left}
+.whytbl td{padding:9px 11px;border-bottom:1px solid #e0e6df;border-right:1px solid #e0e6df;vertical-align:top;line-height:1.45}
+.whytbl tr:nth-child(even) td{background:#f7faf8}
+.whytbl td:first-child{font-weight:650;color:var(--ink);width:23%}
+.whytbl td:nth-child(2){color:#5c3a1e;width:38%}
+.whytbl td:nth-child(3){color:#124438;width:39%}
+@media(max-width:850px){.how{grid-template-columns:1fr}.whytbl,.whytbl tbody,.whytbl tr,.whytbl td{display:block;width:100%}.whytbl thead{display:none}.whytbl tr{border-bottom:2px solid var(--line);padding:6px 0}.whytbl td{border:0;padding:4px 10px}}
 .card{display:grid;gap:3px;align-content:start;text-align:left;border-radius:10px;padding:12px 14px;-webkit-tap-highlight-color:transparent}
-.card[aria-pressed=true]{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark);background:#f1f7f4}
-.tag{font-size:13px;color:var(--muted)}
+.card[aria-pressed=true]{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark),0 3px 10px rgba(10,89,75,.10);background:#ecf6f1}
+.tag{font-size:12.5px;font-weight:650;color:var(--dark)}
 .ctitle{font-weight:650}
 .cdesc{font-size:14px;color:#345349}
 nav{gap:7px;padding-bottom:17px}
@@ -116,8 +139,20 @@ summary{cursor:pointer}
 <div class="row"><span id="tagline"></span><button type="button" id="lang"></button></div>
 </header>
 <main>
+<span class="kicker" id="kicker"></span>
 <h1 id="h1"></h1>
 <p id="lead" class="lead"></p>
+<div class="how facts">
+  <div class="how-item"><b id="p1B"></b><span id="p1T"></span></div>
+  <div class="how-item"><b id="p2B"></b><span id="p2T"></span></div>
+  <div class="how-item"><b id="p3B"></b><span id="p3T"></span></div>
+</div>
+<p class="thesis"><strong id="topWhy"></strong> <span id="topOpen"></span> <a id="whyJump" href="#why"></a></p>
+<div class="how">
+  <div class="how-item"><strong id="how1T"></strong><span id="how1D"></span></div>
+  <div class="how-item"><strong id="how2T"></strong><span id="how2D"></span></div>
+  <div class="how-item"><strong id="how3T"></strong><span id="how3D"></span></div>
+</div>
 <noscript><p class="lead">This page needs JavaScript. It runs in your browser and makes no network request by itself.</p></noscript>
 <h2 id="tourLabel" class="tour"></h2>
 <div class="cards" role="group" aria-labelledby="tourLabel">
@@ -177,6 +212,17 @@ summary{cursor:pointer}
 <div class="links"><a class="action" id="remote" target="_blank" rel="noopener noreferrer"></a></div>
 </section>
 </div>
+<section class="panel whybox" id="why" aria-labelledby="whyH">
+  <h2 id="whyH"></h2>
+  <p class="whylead" id="whyLead"></p>
+  <table class="whytbl">
+    <thead><tr><th id="wCol1" scope="col"></th><th id="wCol2" scope="col"></th><th id="wCol3" scope="col"></th></tr></thead>
+    <tbody id="whyBody"></tbody>
+  </table>
+  <p class="end"><strong id="whyEndT"></strong> <span id="whyEnd"></span></p>
+  <p class="end" id="whyOpen"></p>
+  <p class="sub note" id="whyNote"></p>
+</section>
 <section class="filecheck">
 <div><h2 id="verifyH"></h2>
 <p class="sub" id="verifyP"></p>
@@ -192,7 +238,7 @@ summary{cursor:pointer}
 <footer><span><span id="foot"></span><a id="srcLink" href="https://github.com/ajita-os/rice-records-reader/blob/main/SOURCES.md" target="_blank" rel="noopener noreferrer">SOURCES.md</a> · <a id="readmeLink" href="https://github.com/ajita-os/rice-records-reader/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a></span><span id="build"></span></footer>
 <script>
 'use strict';
-const BUILD='source rows test page 0.2.2 · 2026-12-16';
+const BUILD='source rows test page 0.3.0 · 2026-12-17';
 const SRC={
 vn:{file:'20190710.pdf',size:961629,hash:'ca9235ca74de9d549a897ccb0731858ad267e2893a9e06cecefdd46dac3a2335',url:'https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21'},
 ph:{file:'soil_water_potential_IRRI.xlsx',size:15015,hash:'4f61f33d4e0f1045a7b016ef22747ec4989880c8e51240851b40e2ac131ef88b',url:'https://doi.org/10.5281/zenodo.21539862'}
@@ -204,22 +250,22 @@ const rows=[["2015","Sp-Su","FAWD","34.5","6.5","-0.6","6.7"],["2015","Sp-Su","C
 const book={"2023WS":{"A1":"Date","B1":"Depth","C1":"Plot_8","D1":"Plot_24","E1":"Plot_37","F1":"Plot_51","G1":"Plot_74","H1":"Plot_90","I1":"Plot_101","J1":"Plot_117","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","G2":"kPa","H2":"kPa","I2":"kPa","J2":"kPa","A3":"45128","B3":"30","C3":"-11","D3":"-14","E3":"-8","F3":"-10","G3":"-11","H3":"-12","I3":"-12","J3":"-18","A4":"45131","B4":"30","C4":"-10","D4":"-10","E4":"-8","F4":"-4","G4":"-4","H4":"-4","I4":"-10","J4":"-10","A5":"45133","B5":"30","C5":"-14","D5":"-16","E5":"-10","F5":"-10","G5":"-10","H5":"-10","I5":"-8","J5":"-16","A6":"45135","B6":"30","C6":"-16","D6":"-16","E6":"-12","F6":"-10","G6":"-10","H6":"-10","I6":"-10","J6":"-16","A7":"45138","B7":"30","C7":"-14","D7":"-14","E7":"-12","F7":"-10","G7":"-10","H7":"-10","I7":"-10","J7":"-14","A8":"45140","B8":"30","C8":"-10","D8":"-14","E8":"-10","F8":"-8","G8":"-8","H8":"-8","I8":"-8","J8":"-10","A9":"45142","B9":"30","C9":"-12","D9":"-18","E9":"-6","F9":"-10","G9":"-10","H9":"-12","I9":"-10","J9":"-10","A10":"45145","B10":"30","C10":"-12","D10":"-20","E10":"-6","F10":"-12","G10":"-10","H10":"-12","I10":"-12","J10":"-16","A11":"45146","B11":"30","C11":"-16","D11":"-20","E11":"-16","F11":"-12","G11":"-12","H11":"-12","I11":"-12","J11":"-18","A12":"45149","B12":"30","C12":"-16","D12":"-20","E12":"-16","F12":"-12","G12":"-18","H12":"-14","I12":"-12","J12":"-18","A13":"45152","B13":"30","C13":"-14","D13":"-18","E13":"-12","F13":"-10","G13":"-12","H13":"-10","I13":"-10","J13":"-14","A14":"45154","B14":"30","C14":"-14","D14":"-16","E14":"-12","F14":"-12","G14":"-12","H14":"-12","I14":"-12","J14":"-14","A15":"45156","B15":"30","C15":"-14","D15":"-16","E15":"-12","F15":"-12","G15":"-14","H15":"-10","I15":"-12","J15":"-16","A16":"45161","B16":"30","C16":"-12","D16":"-16","E16":"-16","F16":"-10","G16":"-10","H16":"-8","I16":"-10","J16":"-12","A17":"45163","B17":"30","C17":"-12","D17":"-16","E17":"-16","F17":"-10","G17":"-12","H17":"-12","I17":"-10","J17":"-14","A18":"45168","B18":"30","C18":"-16","D18":"-18","E18":"-16","F18":"-12","G18":"-12","H18":"-12","I18":"-12","J18":"-14","A19":"45170","B19":"30","C19":"-14","D19":"-18","E19":"-14","F19":"-12","G19":"-14","H19":"-12","I19":"-10","J19":"-16","A20":"45173","B20":"30","C20":"-14","D20":"-18","E20":"-16","F20":"-12","G20":"-12","H20":"-12","I20":"-10","J20":"-12","A21":"45177","B21":"30","C21":"-12","D21":"-22","E21":"-12","F21":"-12","G21":"-14","H21":"-12","I21":"-12","J21":"-14","A22":"45180","B22":"30","C22":"-14","D22":"-24","E22":"-16","F22":"-10","G22":"-18","H22":"-12","I22":"-10","J22":"-12","A23":"45182","B23":"30","C23":"-14","D23":"-18","E23":"-14","F23":"-10","G23":"-12","H23":"-10","I23":"-10","J23":"-12","A24":"45184","B24":"30","C24":"-12","D24":"-18","E24":"-16","F24":"-10","G24":"-12","H24":"-10","I24":"-10","J24":"-14","A25":"45187","B25":"30","C25":"-16","D25":"-18","E25":"-14","F25":"-10","G25":"-16","H25":"-12","I25":"-12","J25":"-14","A26":"45189","B26":"30","C26":"-16","D26":"-20","E26":"-14","F26":"-10","G26":"-16","H26":"-12","I26":"-10","J26":"-14","A27":"45191","B27":"30","C27":"-12","D27":"-16","E27":"-12","F27":"-10","G27":"-10","H27":"-10","I27":"-10","J27":"-12","A28":"45194","B28":"30","C28":"-14","D28":"-18","E28":"-14","F28":"-10","G28":"-10","H28":"-10","I28":"-10","J28":"-14","A29":"45196","B29":"30","C29":"-14","D29":"-18","E29":"-14","F29":"-10","G29":"-12","H29":"-12","I29":"-10","J29":"-12","A30":"45198","B30":"30","C30":"-14","D30":"-18","E30":"-14","F30":"-10","G30":"-12","H30":"-12","I30":"-10","J30":"-14"},"2024DS":{"A1":"Date","B1":"Depth","C1":"Plot_4","D1":"Plot_20","E1":"Plot_39","F1":"Plot_55","G1":"Plot_70","H1":"Plot_86","I1":"Plot_105","J1":"Plot_121","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","G2":"kPa","H2":"kPa","I2":"kPa","J2":"kPa","A3":"45310","B3":"15","C3":"-12","D3":"-10","E3":"-10","F3":"-24","G3":"-24","H3":"-10","I3":"-10","J3":"-10","A4":"45313","B4":"15","C4":"-22","D4":"-10","E4":"-10","F4":"-30","G4":"-36","H4":"-44","I4":"-10","J4":"-12","A5":"45317","B5":"15","C5":"-18","D5":"-20","E5":"-16","F5":"-18","G5":"-14","H5":"-14","I5":"-12","J5":"-18","A6":"45320","B6":"15","C6":"-24","D6":"-10","E6":"-12","F6":"-28","G6":"-24","H6":"-34","I6":"-20","J6":"-16","A7":"45322","B7":"15","C7":"-20","D7":"-18","E7":"-16","F7":"-36","G7":"-38","H7":"-50","I7":"-20","J7":"-16","A8":"45324","B8":"15","C8":"-22","D8":"-20","E8":"-30","F8":"-38","G8":"-46","H8":"-68","I8":"-38","J8":"-40","A9":"45327","B9":"15","C9":"-16","D9":"-18","E9":"-10","F9":"-10","G9":"-20","H9":"-18","I9":"-16","J9":"-12","A10":"45329","B10":"15","C10":"-18","D10":"-20","E10":"-30","F10":"-20","G10":"-26","H10":"-42","I10":"-32","J10":"-20","A11":"45334","B11":"15","C11":"-36","D11":"-20","E11":"-24","F11":"-48","G11":"-60","H11":"-64","I11":"-44","J11":"-30","A12":"45335","B12":"15","C12":"-30","D12":"-22","E12":"-20","F12":"-44","G12":"-48","H12":"-60","I12":"-40","J12":"-34","A13":"45350","B13":"15","C13":"-36","D13":"-40","E13":"-28","F13":"-18","G13":"-28","H13":"-26","I13":"-28","J13":"-30","A14":"45352","B14":"15","C14":"-38","D14":"-42","E14":"-32","F14":"-26","G14":"-40","H14":"-30","I14":"-28","J14":"-34","A15":"45355","B15":"15","C15":"-24","D15":"-30","E15":"-28","F15":"-32","G15":"-38","H15":"-44","I15":"-34","J15":"-30","A16":"45357","B16":"15","C16":"-20","D16":"-24","E16":"-18","F16":"-20","G16":"-30","H16":"-20","I16":"-24","J16":"-22","A17":"45359","B17":"15","C17":"-24","D17":"-20","E17":"-30","F17":"-28","G17":"-24","H17":"-20","I17":"-20","J17":"-30","A18":"45362","B18":"15","C18":"-30","D18":"-24","E18":"-32","F18":"-28","G18":"-32","H18":"-28","I18":"-30","J18":"-32","A19":"45364","B19":"15","C19":"-28","D19":"-30","E19":"-24","F19":"-38","G19":"-50","H19":"-44","I19":"-32","J19":"-28","A20":"45369","B20":"15","C20":"-30","D20":"-28","E20":"-20","F20":"-18","G20":"-24","H20":"-20","I20":"-18","J20":"-20","A21":"45371","B21":"15","C21":"-20","D21":"-24","E21":"-28","F21":"-24","G21":"-20","H21":"-20","I21":"-24","J21":"-20","A22":"45373","B22":"15","C22":"-20","D22":"-18","E22":"-24","F22":"-22","G22":"-20","H22":"-22","I22":"-24","J22":"-22","A23":"45376","B23":"15","C23":"-28","D23":"-38","E23":"-30","F23":"-28","G23":"-28","H23":"-40","I23":"-30","J23":"-24","A24":"45378","B24":"15","C24":"-24","D24":"-28","E24":"-30","F24":"-22","G24":"-28","H24":"-36","I24":"-30","J24":"-24","A25":"45378","B25":"15","C25":"NA","D25":"-28","E25":"NA","F25":"-22","G25":"NA","H25":"NA","I25":"NA","J25":"NA","A26":"45383","B26":"15","C26":"NA","D26":"-28","E26":"NA","F26":"-20","G26":"NA","H26":"NA","I26":"NA","J26":"NA","A27":"45310","B27":"30","C27":"-10","D27":"-10","E27":"-10","F27":"-14","G27":"-20","H27":"-12","I27":"-10","J27":"-10","A28":"45313","B28":"30","C28":"-12","D28":"-10","E28":"-10","F28":"-20","G28":"-20","H28":"-16","I28":"-10","J28":"-12","A29":"45317","B29":"30","C29":"-10","D29":"-10","E29":"-8","F29":"-10","G29":"-10","H29":"-10","I29":"-10","J29":"-10","A30":"45320","B30":"30","C30":"-12","D30":"-8","E30":"-8","F30":"-12","G30":"-16","H30":"-12","I30":"-10","J30":"-10","A31":"45322","B31":"30","C31":"-10","D31":"-10","E31":"-8","F31":"-20","G31":"-20","H31":"-12","I31":"-10","J31":"-8","A32":"45324","B32":"30","C32":"-14","D32":"-10","E32":"-14","F32":"-20","G32":"-24","H32":"-20","I32":"-18","J32":"-22","A33":"45327","B33":"30","C33":"-8","D33":"-8","E33":"-4","F33":"-12","G33":"-16","H33":"-14","I33":"-8","J33":"-8","A34":"45329","B34":"30","C34":"-8","D34":"-10","E34":"-16","F34":"-10","G34":"-20","H34":"-16","I34":"-18","J34":"-12","A35":"45334","B35":"30","C35":"-20","D35":"-10","E35":"-12","F35":"-20","G35":"-24","H35":"-28","I35":"-20","J35":"-16","A36":"45335","B36":"30","C36":"-16","D36":"-10","E36":"-10","F36":"-20","G36":"-20","H36":"-26","I36":"-20","J36":"-20","A37":"45350","B37":"30","C37":"-20","D37":"-22","E37":"-16","F37":"-10","G37":"-18","H37":"-12","I37":"-16","J37":"-16","A38":"45352","B38":"30","C38":"-18","D38":"-20","E38":"-16","F38":"-12","G38":"-20","H38":"-16","I38":"-18","J38":"-20","A39":"45355","B39":"30","C39":"-12","D39":"-18","E39":"-16","F39":"-14","G39":"-20","H39":"-18","I39":"-24","J39":"-14","A40":"45357","B40":"30","C40":"-10","D40":"-16","E40":"-10","F40":"-10","G40":"-12","H40":"-10","I40":"-16","J40":"-12","A41":"45359","B41":"30","C41":"-12","D41":"-10","E41":"-18","F41":"-14","G41":"-16","H41":"-10","I41":"-12","J41":"-18","A42":"45362","B42":"30","C42":"-14","D42":"-10","E42":"-16","F42":"-12","G42":"-18","H42":"-14","I42":"-16","J42":"-18","A43":"45364","B43":"30","C43":"-18","D43":"-16","E43":"-14","F43":"-16","G43":"-20","H43":"-22","I43":"-18","J43":"-14","A44":"45369","B44":"30","C44":"-16","D44":"-14","E44":"-10","F44":"-10","G44":"-14","H44":"-10","I44":"-10","J44":"-14","A45":"45371","B45":"30","C45":"-10","D45":"-14","E45":"-16","F45":"-14","G45":"-12","H45":"-10","I45":"-12","J45":"-10","A46":"45373","B46":"30","C46":"-10","D46":"-8","E46":"-10","F46":"-12","G46":"-12","H46":"-12","I46":"-14","J46":"-12","A47":"45376","B47":"30","C47":"-12","D47":"-18","E47":"-14","F47":"-12","G47":"-18","H47":"-18","I47":"-14","J47":"-14","A48":"45378","B48":"30","C48":"-12","D48":"-16","E48":"-18","F48":"-14","G48":"-16","H48":"-20","I48":"-18","J48":"-16","A49":"45378","B49":"30","C49":"NA","D49":"-16","E49":"NA","F49":"-14","G49":"NA","H49":"NA","I49":"NA","J49":"NA","A50":"45383","B50":"30","C50":"NA","D50":"-18","E50":"NA","F50":"-10","G50":"NA","H50":"NA","I50":"NA","J50":"NA"},"2024WS":{"A1":"Date","B1":"Depth","C1":"Plot_8","D1":"Plot_50","E1":"Plot_75","F1":"Plot_108","B2":"cm","C2":"kPa","D2":"kPa","E2":"kPa","F2":"kPa","A3":"45492","B3":"30","C3":"-6","D3":"-4","E3":"-10","F3":"-12","A4":"45495","B4":"30","C4":"-6","D4":"-2","E4":"0","F4":"-12","A5":"45502","B5":"30","C5":"-6","D5":"-8","E5":"-6","F5":"-12","A6":"45504","B6":"30","C6":"-12","D6":"-14","E6":"-12","F6":"-14","A7":"45506","B7":"30","C7":"-10","D7":"-14","E7":"-14","F7":"-14","A8":"45509","B8":"30","C8":"-10","D8":"-10","E8":"-12","F8":"-14","A9":"45511","B9":"30","C9":"-16","D9":"-14","E9":"-14","F9":"-14","A10":"45513","B10":"30","C10":"-12","D10":"-14","E10":"-14","F10":"-14","A11":"45516","B11":"30","C11":"-20","D11":"-18","E11":"-22","F11":"-24","A12":"45518","B12":"30","C12":"-20","D12":"-14","E12":"-18","F12":"-16","A13":"45520","B13":"30","C13":"-22","D13":"-20","E13":"-24","F13":"-18","A14":"45523","B14":"30","C14":"-22","D14":"-24","E14":"-20","F14":"-22","A15":"45525","B15":"30","C15":"-36","D15":"-24","E15":"-22","F15":"-30","A16":"45531","B16":"30","C16":"-14","D16":"-12","E16":"-14","F16":"-14","A17":"45534","B17":"30","C17":"-38","D17":"-20","E17":"-28","F17":"-36","A18":"45541","B18":"30","C18":"-4","D18":"-8","E18":"-6","F18":"-10","A19":"45545","B19":"30","C19":"-18","D19":"-14","E19":"-12","F19":"-18","A20":"45548","B20":"30","C20":"-16","D20":"-14","E20":"-12","F20":"-14","A21":"45551","B21":"30","C21":"-18","D21":"-24","E21":"-20","F21":"-24","A22":"45553","B22":"30","C22":"-24","D22":"-32","E22":"-28","F22":"-30","A23":"45555","B23":"30","C23":"-16","D23":"-20","E23":"-18","F23":"-24","A24":"45558","B24":"30","C24":"-10","D24":"-12","E24":"-10","F24":"-10","A25":"45560","B25":"30","C25":"-12","D25":"-14","E25":"-18","F25":"-16","A26":"45562","B26":"30","C26":"-20","D26":"-18","E26":"-22","F26":"-24","A27":"45565","B27":"30","C27":"-28","D27":"-24","E27":"-30","F27":"-36","A28":"45567","B28":"30","C28":"-18","D28":"-20","E28":"-18","F28":"-22","A29":"45569","B29":"30","C29":"-22","D29":"-16","E29":"-18","F29":"-28","A30":"45572","B30":"30","C30":"-30","D30":"-22","E30":"-24","F30":"-40"}};
 const T={
 en:{
-title:'Ajita · Where does this number come from?',
+title:'Rice Records Reader · an Ajita checker demo',
 crumb:' / Rice field records',
-tagline:'Test page · two public sources · runs in your browser',
+tagline:'Early prototype · two published rice datasets · runs in your browser',
 lang:'Tiếng Việt',
-h1:'Where does this number come from?',
-lead:'When field records are summarised or moved to other software, rows that share a label can be merged, a cell that says NA can be counted as zero, and a written zero can be dropped. On this test page, two published rice sources stand in for a cooperative’s own records. Pick a card to go from a figure to its row, and to a question for the person who keeps the records.',
-tourLabel:'Three places to look',
-card1Tag:'An Giang · printed table',
+h1:'Same data. Two answers. No warning.',
+lead:'We tried it in Excel, with values from two published rice-field datasets. Three things we saw:',
+tourLabel:'Three places to look. Click a card:',
+card1Tag:'An Giang · printed table · 18 rows',
 card1Title:'Two rows, one label',
-card1Desc:(label,a,b)=>'Rows 3 and 9 both read '+label+': '+a+' cm and '+b+' cm. A list keyed by label keeps only one.',
-card2Tag:'Philippines · workbook',
+card1Desc:(label,a,b)=>'Rows 3 and 9 both read '+label+': '+a+' cm and '+b+' cm. Look that label up and you get only one of them.',
+card2Tag:'Philippines · published workbook · 720 cells',
 card2Title:'Two cells say NA',
-card2Desc:(plot,depth,n,total)=>'Sheet 2024DS, cells C25 and C26. The mean for '+plot+' at '+depth+' cm uses '+n+' readings, not '+total+'.',
-card3Tag:'Philippines · workbook',
+card2Desc:(plot,depth,n,total,mean,mean0)=>'For '+plot+' at '+depth+' cm, '+n+' of '+total+' cells hold a number. Their mean is '+mean+' kPa. Count the two NA cells as 0 and it becomes '+mean0+'.',
+card3Tag:'Philippines · published workbook · 720 cells',
 card3Title:'A written zero',
-card3Desc:'Sheet 2024WS, cell E4 holds 0 kPa. This page counts it as one reading.',
+card3Desc:(mean,drop)=>'Sheet 2024WS, cell E4 holds 0 kPa. Counted as a reading, the group mean is '+mean+' kPa. Left out like an empty cell, it becomes '+drop+'.',
 navLabel:'Choose a source',
 readingLabel:'Reading and question',
 sourceLabel:'Place in the source',
@@ -234,9 +280,9 @@ sheet:'Sheet',plot:'Plot',line:'Row',
 measureVn:'Average water level for the season',
 method:{FAWD:"FAWD, farmers' alternate wetting and drying",CF:'CF, continuous flooding'},
 ctxVn:(label,m)=>label+' as printed · '+m,
-riskHead:'If handled another way',
+riskHead:'Why it matters',
 keepHead:'What this page does',
-riskDup:(n,a,b,va,vb)=>'A list that uses the label as its key has room for '+n+' of the 18 rows. Of rows '+a+' and '+b+' ('+va+' cm and '+vb+' cm), one would be dropped.',
+riskDup:(n,a,b,va,vb)=>'Rows '+a+' and '+b+' carry the same label and different values ('+va+' cm and '+vb+' cm). The table has 18 rows and only '+n+' different labels, so anything that finds a row by its label returns one of the two and does not show the other.',
 keepDup:(a,b)=>'Keeps all 18 rows by position, frames rows '+a+' and '+b+', and drafts a question. Ask before merging the rows or changing a year.',
 pointer:'Elsewhere in the same appendix, Tables 3 and 4 (PDF page 22) print the second season as 2015 Su-Au; Tables 7 and 9 (PDF pages 23 and 24) print it as 2016 Su-Au, as this table does. As of 16 December 2026, Ajita has not asked the authors or the publisher. A repeated label is a point to ask about, not a conclusion.',
 reasonSingle:'This table gives one average per season and water management. The report says water level was measured from the sowing day to the harvesting day with field water tubes at three points per experimental site; to see single readings, those records are needed.',
@@ -265,9 +311,9 @@ phCaption:'Dates are converted from Excel day numbers in column A (1900 date sys
 phTableCaption:s=>'Sheet '+s+', as copied into this page. Plot columns are in kPa.',
 measurePh:a=>'Soil water potential · '+a,
 ctxPh:(plot,date,depth)=>plot+' · '+date+' · depth '+depth+' cm',
-riskNA:(m,mean,mean0)=>'Counted as 0, '+(m===1?'the cell that says NA':'the '+m+' cells that say NA')+' would move this mean from '+mean+' to '+mean0+' kPa.',
+riskNA:(m,mean,mean0)=>'Count '+(m===1?'this NA cell':'these '+m+' NA cells')+' as 0 and the mean moves from '+mean+' to '+mean0+' kPa. In general, values nearer 0 mean wetter soil, so the plot would look wetter than its readings.',
 keepNA:(n,total)=>'Keeps NA as written, leaves those cells out of the mean ('+n+' readings, not '+total+') and names the cells it left out.',
-riskZero:(mean,meanDrop)=>'Treated as an empty cell, this 0 would move the mean of its group from '+mean+' to '+meanDrop+' kPa.',
+riskZero:(mean,meanDrop)=>'Treat this 0 as an empty cell and the mean of its group moves from '+mean+' to '+meanDrop+' kPa. That is further from 0, so in general the plot would look drier than its readings.',
 keepZero:'Counts the written 0 as one reading. Whether 0 is a reading or stands for something else is a question for the authors.',
 riskTwin:(r,mean,dropped)=>'If this row were dropped as a repeat of row '+r+', the mean of this group would be '+dropped+' instead of '+mean+' kPa.',
 riskTwinSame:(r,mean)=>'If this row were dropped as a repeat of row '+r+', the mean of this group would still round to '+mean+' kPa.',
@@ -305,25 +351,51 @@ verifyDetails:'The fingerprint says whether the chosen file equals, byte for byt
 limitsH:'What this page does not do',
 limits:['It does not judge the studies, the data or anyone’s work. A repeated label is a point to ask about, not a conclusion.','It does not open your records. The only file it reads is one you choose for the fingerprint comparison, and it reads that file on this computer.','It makes no network request by itself. Links to the sources open only when you click them.','It does not replace the sources. The values were copied in, then compared by program with the two files whose fingerprints this page shows; the published documents stay the reference.','It does not speak for the authors or publishers of the sources. They took no part in making this page and, as of 16 December 2026, have not reviewed it.'],
 foot:'Made by one founder working with AI coding tools. Sources and how they are cited:',
+kicker:'RICE RECORDS READER · AN AJITA CHECKER DEMO · EARLY PROTOTYPE',
+p1B:'−24.55 or −22.50?',
+p1T:'The same 24 cells. Excel’s AVERAGE skips the two cells that say NA; AVERAGEA counts them as 0. Neither is an error, and the result does not say which was used.',
+p2B:'1.0 cm or 1.6 cm?',
+p2T:'Two rows carry the same label. VLOOKUP and XLOOKUP return 1.0 and say nothing about the row that holds 1.6.',
+p3B:'8,548 → 8,551 bytes',
+p3T:'We opened a workbook and saved it without changing a cell. Every cell looks the same, yet it is no longer the same file: its SHA-256 changed.',
+topWhy:'A better spreadsheet helps the person who makes the number. The person who receives it still has to see the rows, without the maker’s software and without taking the maker’s word.',
+topOpen:'That is why this is built as open, shared public infrastructure. Nothing on this page is for sale.',
+how1T:'1. Click a number',
+how1D:'Its row or cell lights up in the source table on the right.',
+how2T:'2. See what a total hides',
+how2D:'Two rows with one label, cells that say NA, a written 0, and how far the mean moves if they are handled another way.',
+how3T:'3. Ask before changing anything',
+how3D:'A ready-to-edit question names the exact row and the source file, so a reviewer asks the record keeper first.',
+whyH:'Excel and PDF keep improving. Why is this still needed?',
+whyLead:'A spreadsheet is where a number is made. This page is about the moment the number is handed to someone else: a reviewer, another organisation, or next year’s software. The table sets out what we saw in Excel and what an open record adds.',
+wCol1:'What the receiver needs to know',
+wCol2:'What we saw when we tried it in Excel',
+wCol3:'What a shared, open record adds',
+whyRows:[['Which rows is this number made of?','On the 24 cells behind the second card, the function AVERAGE gives −24.55 and the function AVERAGEA gives −22.50. Neither is an error: they treat the two NA cells differently. The result does not say which one was used.','The number travels with its rows: 22 cells used, 2 cells that say NA left out, each named by its address.'],['Did two rows share one label?','In the 18-row table behind the first card, VLOOKUP and XLOOKUP both return 1.0 for that label and say nothing about the row that holds 1.6. COUNTIF finds 2 rows, if someone thinks to ask.','Both rows stay on screen, framed together, with a question for the record keeper instead of a silent choice.'],['Is this the same file that was sent?','We opened a workbook and saved it again without changing a cell. Its size went from 8,548 to 8,551 bytes and its SHA-256 changed: the same content, but no longer the same file.','A SHA-256 hash computed in the receiver’s own browser. Same hash, same file, byte for byte. Try it in the next box.'],['Can someone else still explain it years later, on other software?','The trail from a result back to its cells lives inside one workbook with live formulas. Paste the number as a value, as people do when they copy it into a report, and the trail is gone.','Planned in this project: a published specification and a reader that is one file, runs in a web browser and needs no account and no server, so a rice project can change software provider, Ajita included, and still explain last season’s figures.']],
+whyJump:'How we tested, and what an open record adds ↓',
+whyEndT:'So this is meant to be shared public infrastructure, not a feature inside one product.',
+whyEnd:'The check has to work for the side that did not make the file, on software of their own choice, for as long as the record matters. If spreadsheets add all of this tomorrow, two organisations still need common ground that no single company controls.',
+whyOpen:'Nothing on this page is for sale. The plan is to publish the specification, the reader, examples and tests under open licences, so that the people who keep and review rice records can go on explaining their own figures, a teacher can use the examples in class, and any developer can build a compatible tool without buying anything from Ajita.',
+whyNote:'How we tried it: Microsoft Excel 16.0 (build 20326) on Windows, on 16 and 17 December 2026, in new workbooks holding the same cell values. Other versions and other spreadsheet programs were not tried. Excel is a Microsoft product; Microsoft has no connection with this page.',
 txtFile:'Reference file',txtHash:'Reference SHA-256'
 },
 vi:{
-title:'Ajita · Con số này đến từ đâu?',
+title:'Rice Records Reader · bản demo checker của Ajita',
 crumb:' / Sổ sách ruộng lúa',
-tagline:'Trang thử · hai nguồn công khai · chạy ngay trong trình duyệt',
+tagline:'Bản thử đầu tiên · hai bộ số liệu lúa đã công bố · chạy ngay trong trình duyệt',
 lang:'English',
-h1:'Con số này đến từ đâu?',
-lead:'Khi sổ sách đồng ruộng được tổng hợp hoặc chuyển sang phần mềm khác, các dòng trùng nhãn có thể bị gộp, ô ghi NA có thể bị tính là 0, số 0 ghi rõ có thể bị bỏ. Ở trang thử này, hai nguồn số liệu lúa đã công bố đứng thay cho sổ sách riêng của một hợp tác xã. Hãy chọn một thẻ để đi từ một con số về đúng dòng của nó, rồi tới câu hỏi gửi người giữ sổ.',
-tourLabel:'Ba chỗ nên xem',
-card1Tag:'An Giang · bảng in',
+h1:'Cùng dữ liệu. Hai đáp số. Không một lời báo.',
+lead:'Thử trong Excel, với số liệu của hai bộ dữ liệu ruộng lúa đã công bố. Ba điều thấy được:',
+tourLabel:'Ba chỗ nên xem. Bấm vào một thẻ:',
+card1Tag:'An Giang · bảng in · 18 dòng',
 card1Title:'Hai dòng, một nhãn',
-card1Desc:(label,a,b)=>'Dòng 3 và dòng 9 cùng ghi '+label+': '+a+' cm và '+b+' cm. Danh sách lấy nhãn làm khoá chỉ giữ được một dòng.',
-card2Tag:'Philippines · sổ Excel',
+card1Desc:(label,a,b)=>'Dòng 3 và dòng 9 cùng ghi '+label+': '+a+' cm và '+b+' cm. Tra theo nhãn đó thì chỉ ra một trong hai dòng.',
+card2Tag:'Philippines · file Excel đã công bố · 720 ô',
 card2Title:'Hai ô ghi NA',
-card2Desc:(plot,depth,n,total)=>'Trang tính 2024DS, ô C25 và C26. Trung bình của '+plot+' ở độ sâu '+depth+' cm dùng '+n+' số đo, không phải '+total+'.',
-card3Tag:'Philippines · sổ Excel',
+card2Desc:(plot,depth,n,total,mean,mean0)=>'Với '+plot+' ở độ sâu '+depth+' cm, '+n+' trên '+total+' ô có số. Trung bình của chúng là '+mean+' kPa. Tính hai ô NA là 0 thì thành '+mean0+'.',
+card3Tag:'Philippines · file Excel đã công bố · 720 ô',
 card3Title:'Một số 0 được ghi rõ',
-card3Desc:'Trang tính 2024WS, ô E4 ghi 0 kPa. Trang này coi đó là một lần đo.',
+card3Desc:(mean,drop)=>'Sheet 2024WS, ô E4 ghi 0 kPa. Tính nó là một lần đo thì trung bình nhóm là '+mean+' kPa. Bỏ nó như ô trống thì thành '+drop+'.',
 navLabel:'Chọn nguồn',
 readingLabel:'Đọc và hỏi lại',
 sourceLabel:'Chỗ trong nguồn',
@@ -334,13 +406,13 @@ toCF:'Xem dòng ngập liên tục (CF)',
 toFAWD:'Xem dòng FAWD',
 dupDefault:'Tới hai dòng trùng nhãn',
 dupOther:'Xem dòng trùng nhãn còn lại',
-sheet:'Trang tính',plot:'Thửa',line:'Dòng',
+sheet:'Sheet',plot:'Thửa',line:'Dòng',
 measureVn:'Mực nước trung bình theo vụ',
 method:{FAWD:'FAWD, tưới ngập khô xen kẽ theo cách của nông dân',CF:'CF, giữ ngập liên tục'},
 ctxVn:(label,m)=>label+' như bản in · '+m,
-riskHead:'Nếu xử lý theo cách khác',
+riskHead:'Vì sao quan trọng',
 keepHead:'Trang này làm gì',
-riskDup:(n,a,b,va,vb)=>'Một danh sách lấy nhãn làm khoá chỉ chứa được '+n+' trong 18 dòng. Trong hai dòng '+a+' và '+b+' ('+va+' cm và '+vb+' cm), một dòng sẽ bị bỏ.',
+riskDup:(n,a,b,va,vb)=>'Dòng '+a+' và dòng '+b+' cùng một nhãn nhưng khác số ('+va+' cm và '+vb+' cm). Bảng có 18 dòng mà chỉ có '+n+' nhãn khác nhau, nên cách nào tìm dòng theo nhãn cũng chỉ trả về một trong hai dòng và không cho thấy dòng kia.',
 keepDup:(a,b)=>'Giữ đủ 18 dòng theo vị trí, đóng khung dòng '+a+' và dòng '+b+', và soạn sẵn một câu hỏi. Hãy hỏi lại trước khi ghép hai dòng hoặc sửa năm.',
 pointer:'Cũng trong phần Phụ lục, Bảng 3 và Bảng 4 (trang PDF 22) in vụ thứ hai là 2015 Su-Au; Bảng 7 và Bảng 9 (trang PDF 23 và 24) in là 2016 Su-Au, giống bảng này. Tính đến 16/12/2026, Ajita chưa hỏi tác giả hay nơi công bố. Một nhãn lặp là một điểm để hỏi, không phải kết luận.',
 reasonSingle:'Bảng này cho một số trung bình cho mỗi vụ và mỗi cách quản lý nước. Báo cáo ghi mực nước được đo từ ngày gieo tới ngày thu hoạch bằng ống đo nước ngoài ruộng, tại ba vị trí ở mỗi khu thí nghiệm; muốn xem từng lần đo thì cần sổ ghi của các lần đo đó.',
@@ -356,22 +428,22 @@ rowButton:(i,label)=>'Dòng '+i+' · '+label,
 questionLabel:'Câu hỏi gửi người giữ sổ',
 questionHint:'Với hai nguồn này, câu hỏi sẽ gửi tới tác giả hoặc nơi công bố. Tính đến 16/12/2026, Ajita chưa gửi họ câu hỏi nào. Bạn có thể sửa câu chữ.',
 save:'Lưu câu hỏi kèm nguồn',
-saved:'Đã chuyển một tệp .txt cho trình duyệt lưu.',
+saved:'Đã chuyển một file .txt cho trình duyệt lưu.',
 emptyQ:'Hãy nhập câu hỏi rồi lưu.',
 vnCaption:'Bảng 1 phần Phụ lục, “Results of water management”, chép lại vào trang này. Tên cột, mã vụ và cách viết số giữ như bản in.',
 vnTitle:'An Giang · Kết quả quản lý nước',
 vnCite:'Nguồn: trang web JIRCAS (https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf) (truy cập ngày 15/12/2026). Ajita lập bảng này dựa trên Bảng 1 phần Phụ lục của tài liệu hội thảo Dự án Biến đổi khí hậu (JIRCAS-CTU) '+PAPER+', An Giang, 28/02/2019 (trang in 20, trang PDF 21). 18 dòng số và tên cột được chép từ bảng đó. Cách trình bày, số thứ tự dòng, ghi chú và câu hỏi soạn sẵn do Ajita thêm, không do JIRCAS làm.',
 vnOpen:'Mở trang 21 của PDF trên trang web JIRCAS',
 phTitle:'Philippines · Sổ đo thế nước trong đất',
-phCite:'Nguồn: Ting, T.-C., Schafer, S., Natividad, M., Henry, A., Eizenga, G. và Wang, D. (2026), '+DATASET+', phiên bản 1.0.0, Zenodo, https://doi.org/10.5281/zenodo.21539862. Bản ghi DOI ở DataCite ghi giấy phép “Creative Commons Attribution 4.0 International”, https://creativecommons.org/licenses/by/4.0/legalcode (đọc ngày 15/12/2026). Phần đã đổi: các giá trị của tệp soil_water_potential_IRRI.xlsx (3 trang tính, 696 số đo và 24 ô ghi NA) được chép vào trang này, không đổi giá trị nào; số ngày của Excel được hiện thành ngày tháng; số thứ tự dòng, ghi chú, số trung bình theo nhóm và câu hỏi soạn sẵn do Ajita thêm.',
+phCite:'Nguồn: Ting, T.-C., Schafer, S., Natividad, M., Henry, A., Eizenga, G. và Wang, D. (2026), '+DATASET+', phiên bản 1.0.0, Zenodo, https://doi.org/10.5281/zenodo.21539862. Bản ghi DOI ở DataCite ghi giấy phép “Creative Commons Attribution 4.0 International”, https://creativecommons.org/licenses/by/4.0/legalcode (đọc ngày 15/12/2026). Phần đã đổi: các giá trị của file soil_water_potential_IRRI.xlsx (3 sheet, 696 số đo và 24 ô ghi NA) được chép vào trang này, không đổi giá trị nào; số ngày của Excel được hiện thành ngày tháng; số thứ tự dòng, ghi chú, số trung bình theo nhóm và câu hỏi soạn sẵn do Ajita thêm.',
 phOpen:'Mở bản ghi bộ dữ liệu (DOI)',
 phCaption:'Ngày được đổi từ số ngày của Excel ở cột A (hệ ngày 1900). Màu hổ phách: ô ghi NA. Màu xanh lá: số 0 ghi rõ.',
-phTableCaption:s=>'Trang tính '+s+', chép lại vào trang này. Các cột thửa dùng đơn vị kPa.',
+phTableCaption:s=>'Sheet '+s+', chép lại vào trang này. Các cột thửa dùng đơn vị kPa.',
 measurePh:a=>'Thế nước trong đất · '+a,
 ctxPh:(plot,date,depth)=>plot+' · '+date+' · độ sâu '+depth+' cm',
-riskNA:(m,mean,mean0)=>'Nếu '+m+' ô ghi NA bị tính là 0, trung bình này sẽ đổi từ '+mean+' thành '+mean0+' kPa.',
+riskNA:(m,mean,mean0)=>'Tính '+(m===1?'ô NA này':m+' ô NA này')+' là 0 thì trung bình đổi từ '+mean+' thành '+mean0+' kPa. Nói chung, số càng gần 0 là đất càng ướt, nên thửa này sẽ trông ướt hơn số đo thật.',
 keepNA:(n,total)=>'Giữ nguyên chữ NA, để các ô đó ngoài phép tính trung bình ('+n+' số đo, không phải '+total+') và nêu tên các ô đã để ngoài.',
-riskZero:(mean,meanDrop)=>'Nếu bị coi là ô trống, số 0 này sẽ đổi trung bình của nhóm từ '+mean+' thành '+meanDrop+' kPa.',
+riskZero:(mean,meanDrop)=>'Coi số 0 này là ô trống thì trung bình của nhóm đổi từ '+mean+' thành '+meanDrop+' kPa. Số đó xa 0 hơn, nên nói chung thửa này sẽ trông khô hơn số đo thật.',
 keepZero:'Coi số 0 ghi rõ là một lần đo. Số 0 là một lần đo hay là ký hiệu cho điều khác thì cần hỏi các tác giả.',
 riskTwin:(r,mean,dropped)=>'Nếu dòng này bị bỏ vì coi là chép lặp của dòng '+r+', trung bình của nhóm sẽ là '+dropped+' thay vì '+mean+' kPa.',
 riskTwinSame:(r,mean)=>'Nếu dòng này bị bỏ vì coi là chép lặp của dòng '+r+', trung bình của nhóm vẫn làm tròn thành '+mean+' kPa.',
@@ -379,7 +451,7 @@ keepTwin:(a,b)=>'Giữ nguyên dòng '+a+' và dòng '+b+', tính cả hai vào 
 twinNote:(r,v,plot)=>'Dòng '+r+' có cùng ngày và cùng độ sâu, '+(v==='NA'?'ghi NA':'ghi '+v+' kPa')+' cho '+plot+'.',
 explNA:'Ô này ghi NA. Trang này giữ nguyên ký hiệu và để ô ngoài phép tính trung bình.',
 explZero:'Sổ ghi rõ số 0. Trang này coi đó là một lần đo.',
-explNum:'Bản ghi DOI mô tả tệp này là số liệu thế nước trong đất, đo bằng tensiometer ở các thửa không giữ ngập liên tục (non-CF). Tensiometer là dụng cụ đo sức hút nước của đất. Dòng 2 ghi đơn vị kPa, cột B ghi độ sâu tính bằng cm. Đây không phải mực nước trong ống đo ngoài ruộng.',
+explNum:'Bản ghi DOI mô tả file này là số liệu thế nước trong đất, đo bằng tensiometer ở các thửa không giữ ngập liên tục (non-CF). Tensiometer là dụng cụ đo sức hút nước của đất. Dòng 2 ghi đơn vị kPa, cột B ghi độ sâu tính bằng cm. Đây không phải mực nước trong ống đo ngoài ruộng.',
 qNA:(a,plot,date,depth)=>'Ô '+a+' ghi NA ('+plot+', ngày '+date+', độ sâu '+depth+' cm). Người giữ sổ có ghi lý do ô này không có số không?',
 qTwin:(r,v,plot,a,b)=>' Dòng '+r+' có cùng ngày và cùng độ sâu, '+(v==='NA'?'ghi NA':'ghi '+v)+' cho '+plot+'. Dòng '+a+' và dòng '+b+' có ghi cùng một lần đo không?',
 qZero:(a,plot,date)=>'Ô '+a+' ghi 0 cho '+plot+' ngày '+date+'. Đây là một lần đo bằng 0 kPa, hay số 0 là ký hiệu cho điều khác?',
@@ -395,21 +467,47 @@ excluded:list=>'Để ngoài, vì ghi NA: '+list+'.',
 excludedNone:'Mọi ô trong nhóm đều có số.',
 thRow:'Dòng',thDate:'A · Ngày',thDepth:'B · Độ sâu (cm)',
 cellLabel:(a,plot,raw)=>a+' · '+plot+' · '+raw+(raw==='NA'?'':' kPa'),
-verifyH:'Đối chiếu tệp gốc trên máy này',
-verifyP:'Trang này không kèm tệp nguồn, chỉ chứa các giá trị đã chép từ tệp. Hãy tải tệp từ nơi công bố rồi chọn tệp ở đây. Trang này tính SHA-256 của tệp ngay trên máy và so với vân tay của bản mà các giá trị được chép ra.',
+verifyH:'Đối chiếu file gốc trên máy này',
+verifyP:'Trang này không kèm file nguồn, chỉ chứa các giá trị đã chép từ file. Hãy tải file từ nơi công bố rồi chọn file ở đây. Trang này tính SHA-256 của file ngay trên máy và so với mã hash của bản mà các giá trị được chép ra.',
 fileLine:(f,size)=>f+' · '+size+' byte',
-chooseFile:'Chọn tệp để đối chiếu',
-stSize:'Tệp đã chọn khác kích thước với bản tham chiếu.',
+chooseFile:'Chọn file để đối chiếu',
+stSize:'File đã chọn khác kích thước với bản tham chiếu.',
 stBusy:'Đang tính SHA-256…',
-stOk:'Tệp đã chọn có cùng SHA-256 với bản tham chiếu.',
+stOk:'File đã chọn có cùng SHA-256 với bản tham chiếu.',
 stBad:'SHA-256 khác bản tham chiếu, dù kích thước trùng nhau.',
-stErr:'Chưa kiểm được tệp. Hãy mở lại tệp trên máy này, hoặc dùng trình duyệt hỗ trợ SHA-256.',
+stErr:'Chưa kiểm được file. Hãy mở lại file trên máy này, hoặc dùng trình duyệt hỗ trợ SHA-256.',
 verifySummary:'Xem SHA-256 và phạm vi của phép so',
-verifyDetails:'Vân tay cho biết tệp đã chọn có trùng từng byte với bản mà các giá trị được chép ra hay không. Nó không cho biết các dòng chép lại, hay cách trang này đọc chúng, có đúng không: hãy đối chiếu với chính tài liệu. Hai nguồn là hai nghiên cứu riêng biệt.',
+verifyDetails:'Mã hash cho biết file đã chọn có trùng từng byte với bản mà các giá trị được chép ra hay không. Nó không cho biết các dòng chép lại, hay cách trang này đọc chúng, có đúng không: hãy đối chiếu với chính tài liệu. Hai nguồn là hai nghiên cứu riêng biệt.',
 limitsH:'Trang này không làm gì',
-limits:['Không phán xét nghiên cứu, số liệu hay công việc của ai. Một nhãn lặp là một điểm để hỏi, không phải kết luận.','Không mở sổ sách của bạn. Tệp duy nhất trang đọc là tệp bạn chọn để so vân tay, và trang đọc nó ngay trên máy này.','Tự nó không gửi yêu cầu mạng nào. Liên kết tới nguồn chỉ mở khi bạn bấm.','Không thay cho nguồn. Các giá trị được chép lại, rồi so bằng chương trình với hai tệp có vân tay hiện trên trang này; tài liệu đã công bố vẫn là bản tham chiếu.','Không nói thay tác giả hay nơi công bố nguồn. Họ không tham gia làm trang này và, tính đến 16/12/2026, chưa xem xét trang này.'],
+limits:['Không phán xét nghiên cứu, số liệu hay công việc của ai. Một nhãn lặp là một điểm để hỏi, không phải kết luận.','Không mở sổ sách của bạn. File duy nhất trang đọc là file bạn chọn để so mã hash, và trang đọc nó ngay trên máy này.','Tự nó không gửi yêu cầu mạng nào. Liên kết tới nguồn chỉ mở khi bạn bấm.','Không thay cho nguồn. Các giá trị được chép lại, rồi so bằng chương trình với hai file có mã hash hiện trên trang này; tài liệu đã công bố vẫn là bản tham chiếu.','Không nói thay tác giả hay nơi công bố nguồn. Họ không tham gia làm trang này và, tính đến 16/12/2026, chưa xem xét trang này.'],
 foot:'Do một nhà sáng lập làm cùng các công cụ lập trình AI. Nguồn và cách ghi nguồn:',
-txtFile:'Tệp tham chiếu',txtHash:'SHA-256 tham chiếu'
+kicker:'RICE RECORDS READER · BẢN DEMO CHECKER CỦA AJITA · BẢN THỬ ĐẦU TIÊN',
+p1B:'−24,55 hay −22,50?',
+p1T:'Cùng 24 ô. Hàm AVERAGE của Excel bỏ qua hai ô ghi NA; hàm AVERAGEA tính chúng là 0. Không hàm nào sai, và nhìn kết quả thì không biết hàm nào đã được dùng.',
+p2B:'1,0 cm hay 1,6 cm?',
+p2T:'Hai dòng mang cùng một nhãn. VLOOKUP và XLOOKUP trả về 1,0 và không nhắc gì tới dòng ghi 1,6.',
+p3B:'8.548 → 8.551 byte',
+p3T:'Mở một file Excel rồi lưu lại, không sửa ô nào. Ô nào trông cũng như cũ, nhưng đã không còn là cùng một file: SHA-256 đổi.',
+topWhy:'Bảng tính giỏi hơn thì người làm ra con số được lợi. Người nhận con số vẫn phải tự xem được các dòng gốc, không cần phần mềm của người làm và không phải tin lời họ.',
+topOpen:'Vì vậy cái này được làm thành hạ tầng công cộng mở, dùng chung. Trang này không bán gì.',
+how1T:'1. Bấm vào một con số',
+how1D:'Dòng hoặc ô của nó sáng lên trong bảng gốc bên phải.',
+how2T:'2. Thấy điều con số tổng che mất',
+how2D:'Hai dòng trùng một nhãn, ô ghi NA, số 0 ghi rõ, và trung bình lệch bao nhiêu nếu xử lý theo cách khác.',
+how3T:'3. Hỏi trước khi sửa',
+how3D:'Câu hỏi soạn sẵn ghi đúng dòng và đúng file nguồn, để người kiểm tra hỏi người giữ sổ trước.',
+whyH:'Excel và PDF ngày càng giỏi hơn. Sao vẫn cần cái này?',
+whyLead:'Bảng tính là nơi làm ra con số. Còn trang này nói về lúc con số được giao cho người khác: người kiểm tra, một tổ chức khác, hay phần mềm của năm sau. Bảng dưới ghi lại điều thấy được khi thử trong Excel, và một bản ghi mở thêm được gì.',
+wCol1:'Người nhận cần biết gì',
+wCol2:'Thử trong Excel thì thấy gì',
+wCol3:'Một bản ghi mở, dùng chung thì thêm được gì',
+whyRows:[['Con số này tính từ những dòng nào?','Trên 24 ô đứng sau thẻ thứ hai, hàm AVERAGE ra −24,55, hàm AVERAGEA ra −22,50. Không hàm nào sai: hai hàm xử lý hai ô NA theo hai cách. Nhìn kết quả thì không biết hàm nào đã được dùng.','Con số đi kèm các dòng của nó: 22 ô được tính, 2 ô ghi NA để ngoài, ô nào cũng có địa chỉ.'],['Có hai dòng trùng một nhãn không?','Trong bảng 18 dòng đứng sau thẻ thứ nhất, VLOOKUP và XLOOKUP đều trả về 1,0 cho nhãn đó và không nhắc gì tới dòng ghi 1,6. COUNTIF đếm ra 2 dòng, nếu có người nghĩ tới việc đếm.','Cả hai dòng nằm trên màn hình, đóng khung cạnh nhau, kèm một câu hỏi gửi người giữ sổ, thay vì lặng lẽ chọn một dòng.'],['Đây có đúng là file đã gửi không?','Mở một file Excel rồi lưu lại, không sửa ô nào: file từ 8.548 thành 8.551 byte và SHA-256 đổi. Nội dung như cũ, nhưng đã không còn là cùng một file.','Mã hash SHA-256 do chính trình duyệt của người nhận tính. Cùng hash là cùng file, đúng từng byte. Thử ngay ở khung bên dưới.'],['Vài năm sau, trên phần mềm khác, còn ai giải thích được không?','Đường từ kết quả về các ô chỉ sống trong một file Excel còn công thức. Dán con số dạng giá trị, như khi chép vào báo cáo, là mất đường về.','Dự định của dự án này: công bố spec và một trang đọc chỉ gồm một file, chạy trong trình duyệt, không cần tài khoản, không cần server, để một dự án lúa đổi nhà cung cấp phần mềm, kể cả Ajita, mà vẫn giải thích được số của vụ trước.']],
+whyJump:'Cách thử, và một bản ghi mở thêm được gì ↓',
+whyEndT:'Vì vậy cái này được làm để thành hạ tầng công cộng dùng chung, không phải một tính năng nằm trong sản phẩm của ai.',
+whyEnd:'Việc kiểm phải làm được ở phía không làm ra file, trên phần mềm họ tự chọn, chừng nào hồ sơ còn quan trọng. Kể cả mai kia bảng tính có đủ các thứ trên, hai tổ chức vẫn cần một chỗ đứng chung không thuộc quyền một công ty nào.',
+whyOpen:'Trang này không bán gì. Dự định là công bố spec, trang đọc, ví dụ và bộ test theo giấy phép mở, để người ghi sổ và người kiểm tra tự giải thích được số của mình, giáo viên dùng ví dụ để dạy, và lập trình viên nào cũng viết được công cụ tương thích mà không phải mua gì của Ajita.',
+whyNote:'Cách thử: Microsoft Excel 16.0 (build 20326) trên Windows, ngày 16 và 17/12/2026, trong các file mới chứa đúng những giá trị đó. Chưa thử phiên bản khác hay phần mềm bảng tính khác. Excel là sản phẩm của Microsoft; Microsoft không liên quan gì tới trang này.',
+txtFile:'File tham chiếu',txtHash:'SHA-256 tham chiếu'
 }
 };
 let lang='en',current='vn',rowIndex=2,activeSheet='2024DS',column='C',line=3,checkVersion=0,lastUrl='',lastStatus=['',''];
@@ -718,10 +816,12 @@ function setLang(next){
   lang=next;
   document.documentElement.lang=lang;
   document.title=t('title');
-  for(const id of ['crumb','tagline','lang','h1','lead','tourLabel','card1Tag','card1Title','card2Tag','card2Title','card3Tag','card3Title','card3Desc','tabVn','tabPh','seasonLabel','riskHead','keepHead','questionLabel','questionHint','save','cellsSummary','verifyH','verifyP','chooseFile','verifySummary','verifyDetails','limitsH'])put(id,t(id));
+  for(const id of ['crumb','tagline','lang','kicker','h1','lead','how1T','how1D','how2T','how2D','how3T','how3D','tourLabel','p1B','p1T','p2B','p2T','p3B','p3T','topWhy','topOpen','whyH','whyLead','wCol1','wCol2','wCol3','whyJump','whyEndT','whyEnd','whyOpen','whyNote','card1Tag','card1Title','card2Tag','card2Title','card3Tag','card3Title','tabVn','tabPh','seasonLabel','riskHead','keepHead','questionLabel','questionHint','save','cellsSummary','verifyH','verifyP','chooseFile','verifySummary','verifyDetails','limitsH'])put(id,t(id));
   put('card1Desc',t('card1Desc',labelOf(rows[2]),num(rows[2][5]),num(rows[8][5])));
   const g=groupOf('2024DS','C',25);
-  put('card2Desc',t('card2Desc',book['2024DS'].C1,book['2024DS'].B25,g.used.length,g.keys.length));
+  put('card2Desc',t('card2Desc',book['2024DS'].C1,book['2024DS'].B25,g.used.length,g.keys.length,fix2(g.sum/g.used.length),fix2(g.sum/g.keys.length)));
+  const z=groupOf('2024WS','E',4);
+  put('card3Desc',t('card3Desc',fix2(z.sum/z.used.length),fix2(z.sum/(z.used.length-1))));
   put('tabLabel',t('sheet'));
   put('plotLabel',t('plot'));
   put('lineLabel',t('line'));
@@ -733,6 +833,7 @@ function setLang(next){
   el('file').setAttribute('aria-label',t('chooseFile'));
   el('lang').setAttribute('lang',lang==='en'?'vi':'en');
   el('limits').replaceChildren(...t('limits').map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  el('whyBody').replaceChildren(...t('whyRows').map(r=>{const tr=document.createElement('tr');r.forEach((cell,i)=>{const td=document.createElement('td');td.textContent=cell;if(i)td.dataset.h=t('wCol'+(i+1));tr.append(td)});return tr}));
   fillSeason();
   showSource(current,true);
   result(lastStatus[0],lastStatus[1]);

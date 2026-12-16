@@ -1,12 +1,14 @@
-# Where does this number come from?
+# Rice Records Reader
+
+An Ajita checker demo. Where does this number come from?
 
 A test page for reading rice field records back to their source rows. Open `index.html` in a browser. It runs in your browser: it makes no network request by itself, and it does not include the source files, only the values copied from them.
 
-Made by one founder working with AI coding tools. Test build: source rows test page 0.2.2, 16 December 2026.
+Made by one founder working with AI coding tools. Test build: source rows test page 0.3.0, 17 December 2026.
 
 ## Why
 
-When field records are summarised or moved to other software, rows that share a label can be merged, a cell that says NA can be counted as zero, and a written zero can be dropped. On this page, two published rice sources stand in for a cooperative's own records. The page leads from a figure back to its row and drafts a question for the person who keeps the records.
+When field records are summarised or moved to other software, rows that share a label can be merged, a cell that says NA can be counted as zero, and a written zero can be dropped. On this page, two published rice sources stand in for a rice project's own records. The page leads from a figure back to its row and drafts a question for the person who keeps the records.
 
 ## What the page shows
 
@@ -17,6 +19,8 @@ When field records are summarised or moved to other software, rows that share a 
 **Save the question with its source.** Asks your browser to save a `.txt` file with your question, the row or cell it is about, the name and SHA-256 of the source file, and the source citation.
 
 **Compare the original file on this computer.** Download a source file from its publisher and choose it. The page computes the file's SHA-256 in your browser and compares it with the fingerprint of the copy the values were taken from.
+
+**Excel and PDF keep improving. Why is this still needed?** The top of the page and a table further down set out what we saw when we put the same values into Microsoft Excel 16.0 (build 20326) on Windows on 16 and 17 December 2026: on the same 24 cells AVERAGE gives −24.55 and AVERAGEA gives −22.50; VLOOKUP and XLOOKUP return one of the two rows that share a label; a workbook opened and saved without changing a cell went from 8,548 to 8,551 bytes and its SHA-256 changed. Other versions and other spreadsheet programs were not tried. These are Ajita's own tests, not figures from the two sources. Excel is a Microsoft product; Microsoft has no connection with this page.
 
 ## Try it in two minutes
 
@@ -43,9 +47,9 @@ When field records are summarised or moved to other software, rows that share a 
 
 The optional fourth argument is the DataCite record of the DOI, saved as JSON from https://api.datacite.org/dois/10.5281/zenodo.21539862. It adds seven checks of the citation.
 
-On 16 December 2026 the program was run on the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
+On 17 December 2026 the program was run on build 0.3.0 with the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
 
-The page was tried by an automated browser test in Microsoft Edge 159 and Google Chrome 159 on Windows, at desktop size and in a 390-pixel-wide phone view. It has not been tried in Firefox, in Safari or on a real phone.
+Build 0.3.0 was tried by an automated browser test in Microsoft Edge 159 and Google Chrome 159 on Windows, at desktop size and in a 390-pixel-wide phone view: 49 checks in each browser, none failed. As of 17 December 2026, the longer test run made on build 0.2.2 (2,611 checks in each of the two browsers, none failed) has not been repeated on build 0.3.0. The page has not been tried in Firefox, in Safari or on a real phone.
 
 ## Files
 
