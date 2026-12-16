@@ -1,14 +1,22 @@
 # Rice Records Reader
 
-An Ajita checker demo. Where does this number come from?
+[Try the Ajita checker](https://ajita-os.github.io/rice-records-reader/) · English and Vietnamese · Version 0.4.0
 
-A test page for reading rice field records back to their source rows. Open `index.html` in a browser. It runs in your browser: it makes no network request by itself, and it does not include the source files, only the values copied from them.
+When someone challenges a reported number, can a reviewer recover the exact rows and repeat the calculation? Open `index.html` in a browser to try three examples. You can save the page and use it offline. It makes no automatic network requests.
 
-Made by one founder working with AI coding tools. Test build: source rows test page 0.3.0, 17 December 2026.
+## Why this matters
 
-## Why
+In [verification report VN001, page 6](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6), a Vietnamese freight project shortened the monitoring period for one review from 54 months to 15. The project had submitted no tachograph data from October 2017 onward.
 
-When field records are summarised or moved to other software, rows that share a label can be merged, a cell that says NA can be counted as zero, and a written zero can be dropped. On this page, two published rice sources stand in for a rice project's own records. The page leads from a figure back to its row and drafts a question for the person who keeps the records.
+The examples below ask a different question. Even if every row survives, would a second person get the same answer? They use two separately published rice sources. The numbers in the comparisons do not measure emissions or credit eligibility.
+
+## Try it in two minutes
+
+1. [Two rows, one label](https://ajita-os.github.io/rice-records-reader/#card1). Switch between rows 3 and 9. Select **Inspect the source** to find both readings in the table.
+2. [Two cells say NA](https://ajita-os.github.io/rice-records-reader/#card2). Compare 22 readings with a calculation that treats two text cells as zero. The mean moves by 2.05 kPa.
+3. [A written zero](https://ajita-os.github.io/rice-records-reader/#card3). Omit E4. The sum stays at −466, yet the mean moves from −16.64 to −17.26 kPa. The original values stay intact.
+4. Choose **Draft a question**, edit the text, then **Save the question with its source**. A local text file includes the relevant source values and reference fingerprint. The page sends no message.
+5. Switch to **Tiếng Việt** to inspect the same selection in Vietnamese. Your edits stay in memory for this session.
 
 ## What the page shows
 
@@ -20,19 +28,11 @@ When field records are summarised or moved to other software, rows that share a 
 
 **Compare the original file on this computer.** Download a source file from its publisher and choose it. The page computes the file's SHA-256 in your browser and compares it with the fingerprint of the copy the values were taken from.
 
-**Excel and PDF keep improving. Why is this still needed?** The top of the page and a table further down set out what we saw when we put the same values into Microsoft Excel 16.0 (build 20326) on Windows on 16 and 17 December 2026: on the same 24 cells AVERAGE gives −24.55 and AVERAGEA gives −22.50; VLOOKUP and XLOOKUP return one of the two rows that share a label; a workbook opened and saved without changing a cell went from 8,548 to 8,551 bytes and its SHA-256 changed. Other versions and other spreadsheet programs were not tried. These are Ajita's own tests, not figures from the two sources. Excel is a Microsoft product; Microsoft has no connection with this page.
-
-## Try it in two minutes
-
-1. Open the page. Under **Three places to look**, press **Two rows, one label**. Row 3 of the table is selected and row 9 is framed. Read the notes under the value.
-2. Press **Show the other row with this label**. The page moves to row 9.
-3. Press **Two cells say NA**. The page shows the mean of 22 readings and names the two cells it left out. It also notes that row 24 has the same date and depth as row 25.
-4. Press **A written zero**. The page counts the 0 as one reading and shows how the group mean would change if the 0 were treated as an empty cell.
-5. Press **Tiếng Việt** to read the same page in Vietnamese.
-6. Optional: download the workbook from the DOI in `SOURCES.md`, open **Philippines · 720 cells**, press **Choose a file to compare** and choose the download.
+**What the spreadsheet tests showed.** In separate workbooks with the same input values, Excel’s AVERAGE skipped the two NA cells and AVERAGEA counted them as zero. VLOOKUP and XLOOKUP returned the first matching row. COUNTIF found two. One test workbook grew from 8,548 to 8,551 bytes when saved again without editing any cell. The hash changed. A fingerprint alone cannot tell you which values changed. These tests used Microsoft Excel 16.0 (build 20326) on Windows on 16 and 17 December 2026. Other versions may behave differently. Microsoft has no connection with this demo.
 
 ## What the page does not do
 
+- The checker uses two built-in examples. It does not open the proposed [.revi format](https://ajita-os.github.io/portfolio/#approach) or assess a real project.
 - It does not judge the studies, the data or anyone's work. A repeated label is a point to ask about, not a conclusion.
 - It does not open your records. The only file it reads is one you choose for the fingerprint comparison, and it reads that file on your computer.
 - It makes no network request by itself. Links to the sources open only when you click them.
@@ -46,6 +46,10 @@ When field records are summarised or moved to other software, rows that share a 
     node tools/check_source_values.mjs index.html 20190710.pdf soil_water_potential_IRRI.xlsx [datacite.json]
 
 The optional fourth argument is the DataCite record of the DOI, saved as JSON from https://api.datacite.org/dois/10.5281/zenodo.21539862. It adds seven checks of the citation.
+
+Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. In Edge and Chrome, automated checks covered the 18 rows and 720 cells in both languages, each example link, saving questions with source values, file comparisons against both originals and modified copies, and layouts at 15 viewport widths from 320 to 1,920 pixels. These were browser tests on Windows. They do not measure usability with real reviewers.
+
+## Earlier builds
 
 On 17 December 2026 the program was run on build 0.3.0 with the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
 
