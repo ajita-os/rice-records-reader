@@ -143,7 +143,7 @@ header{padding:0;height:74px;border:none;color:var(--ink)}
 .br,.br strong{display:flex;align-items:center;gap:10px}.br strong{font:710 26px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-1.25px;gap:7px}
 .mark{width:32px;color:var(--dark)}.br #crumb{padding-left:16px;margin-left:5px;border-left:1px solid #abbfb2;font-weight:600;font-size:15px}
 header .row{gap:25px}#lang{background:transparent;border-color:#9aad9f;border-radius:30px;font-size:14px;padding:8px 18px;font-weight:600;min-height:40px}
-#lang:hover{background:#e6eee2}#aboutLink{font-weight:600;text-decoration:none}#aboutLink:hover{text-decoration:underline}
+#lang:hover{background:#e6eee2}#aboutLink{font-weight:600;text-decoration:none}#aboutLink:hover{text-decoration:underline}#codeLink{display:inline-flex;align-items:center;gap:7px;font-weight:600;text-decoration:none}#codeLink svg{width:19px;height:19px;flex:none}#codeLink:hover #codeText{text-decoration:underline}
 .mast{position:relative;background:var(--night);color:white;box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
 .layout{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%;padding:clamp(28px,3vw,46px) 0}
 .eyeline,#labNumber{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:700}.eyeline{display:flex;align-items:center;gap:10px;color:var(--lime)}.eyeline:before{content:"";display:block;background:currentColor;width:26px;height:2px}
@@ -181,7 +181,7 @@ h1{font:400 clamp(2.45rem,4vw,3.85rem)/1.075 Georgia,serif;letter-spacing:-.042e
 :lang(vi) #labTitle,:lang(vi) #workTitle,:lang(vi) .bridge h2{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;font-size:1.42rem;letter-spacing:-.035em}
 @media(max-width:1050px){:root{--edge:94%}.layout{gap:3.5%;grid-template-columns:.9fr 1.1fr}.compareLab{padding:18px}.choice{padding:11px}.ctas{gap:6px 13px}.card{gap:8px;padding:11px}.card .index{font-size:1.05rem}.card .tag{font-size:.82rem}.card .ctitle{font-size:.96rem}}
 @media(max-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.card{min-height:65px}.card .index{display:none}.workbar{padding-top:17px}#workTitle{font-size:1.62rem}.layout{grid-template-columns:1fr;gap:21px;padding:25px 0}.case p{max-width:none}h1,:lang(vi) h1{margin:11px 0 12px}#verdict{min-height:0}.report,.case a{margin-top:11px}.bridge{padding:1.15rem}.compareLab{padding:19px}.case{padding:0 4px}.labIndex{padding:19px 0}footer>span:first-child{max-width:none}.card .status{display:none}.card[aria-pressed=true] .ctitle:before{content:"✓ ";color:#145239}}
-@media(max-width:635px){header{height:61px}header .row{gap:12px}.br strong{font-size:21px;gap:4px}.mark{width:25px}.br #crumb{font-size:13px;padding-left:10px;margin-left:0}#lang{font-size:13px;padding:7px 13px;min-height:36px}#aboutLink{display:none}.cards{grid-template-columns:1fr;gap:7px}.card{padding:9px 12px;min-height:53px}.card .index{display:block;font-size:1.12rem}.card>span:nth-child(2){display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 10px;flex:1}.card .tag{margin:0}.captionRow{gap:4px}.workbar{display:block}nav{margin-top:12px}.choice{padding:10px}.compareLab{padding:15px}#labTitle{margin:6px 0 11px}.choice .desc{font-size:.84rem}.choice>span small{font-size:.8rem}.choice strong{font-size:clamp(1.58rem,7vw,1.88rem)}.choice strong small{font-size:.74rem}h1{font-size:clamp(2.04rem,8.1vw,2.5rem)}:lang(vi) h1{font-size:1.9rem}.layout{padding:21px 0;gap:19px}.case p{font-size:.98rem}.case a,.eyeline{font-size:.8rem}#verdict{font-size:.92rem;margin:11px 0}.ctas button{font-size:.85rem}#inspect{padding:8px 13px}.ld{font-size:.78rem}#labAddress{font-size:.78rem}.sourcePanel{min-width:0}.eyeline{letter-spacing:.06em}.filecheck h2{overflow-wrap:anywhere}}
+@media(max-width:635px){header{height:61px}header .row{gap:12px}.br strong{font-size:21px;gap:4px}.mark{width:25px}.br #crumb{font-size:13px;padding-left:10px;margin-left:0}#lang{font-size:13px;padding:7px 13px;min-height:36px}#aboutLink{display:none}#codeLink{padding:8px 2px}#codeLink svg{width:22px;height:22px}#codeText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cards{grid-template-columns:1fr;gap:7px}.card{padding:9px 12px;min-height:53px}.card .index{display:block;font-size:1.12rem}.card>span:nth-child(2){display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 10px;flex:1}.card .tag{margin:0}.captionRow{gap:4px}.workbar{display:block}nav{margin-top:12px}.choice{padding:10px}.compareLab{padding:15px}#labTitle{margin:6px 0 11px}.choice .desc{font-size:.84rem}.choice>span small{font-size:.8rem}.choice strong{font-size:clamp(1.58rem,7vw,1.88rem)}.choice strong small{font-size:.74rem}h1{font-size:clamp(2.04rem,8.1vw,2.5rem)}:lang(vi) h1{font-size:1.9rem}.layout{padding:21px 0;gap:19px}.case p{font-size:.98rem}.case a,.eyeline{font-size:.8rem}#verdict{font-size:.92rem;margin:11px 0}.ctas button{font-size:.85rem}#inspect{padding:8px 13px}.ld{font-size:.78rem}#labAddress{font-size:.78rem}.sourcePanel{min-width:0}.eyeline{letter-spacing:.06em}.filecheck h2{overflow-wrap:anywhere}}
 @media(max-width:370px){.br #crumb{font-size:12px}.br{gap:6px}.choice{padding:9px 7px}.choice strong{font-size:1.42rem}.choice .desc:before{display:none}.choice[aria-pressed=true] .desc:before{display:inline;width:auto;margin-right:4px;content:"✓";background:none;border:0}.ctas{gap:2px 9px}.ctas button{font-size:13px}#inspect{padding:9px 11px}.ld{gap:2px 6px}.choice strong small{font-size:.72rem}.compareLab{padding:12px}}
 
 .compareLab{scroll-margin-top:14px}#labTitle:focus{outline:none}#whyOpen{font-weight:650; color:var(--dark)}#equalNote{margin-top:8px}.grid{align-items:start}#lead{margin:0}#foot{margin-right:3px}#aboutFoot{display:inline-block}#labAddress{letter-spacing:-.018em}
@@ -197,7 +197,7 @@ h1{font:400 clamp(2.45rem,4vw,3.85rem)/1.075 Georgia,serif;letter-spacing:-.042e
 </head>
 <body>
 <header><div class="br"><strong><svg class="mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.1" stroke-linejoin="round"><path d="M3 17 22 6l19 11v11L22 39 3 28Z"/><path d="m3 17 19 11 19-11M3 22.5l19 11 19-11M22 28v10.7M9.3 20.6l19-11m-12.6 14.7 19-11"/></g></svg>Ajita</strong><span id="crumb"></span></div>
-<div class="row"><a id="aboutLink" target="_blank" rel="noopener noreferrer" href="https://ajita-os.github.io/portfolio/#about"></a><button type="button" id="lang"></button></div></header>
+<div class="row"><a id="codeLink" target="_blank" rel="noopener noreferrer" href="https://github.com/ajita-os/rice-records-reader"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.1 4.9 18 5.2 18 5.2c.7 1.6.3 2.8.2 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg><span id="codeText"></span></a><a id="aboutLink" target="_blank" rel="noopener noreferrer" href="https://ajita-os.github.io/portfolio/#about"></a><button type="button" id="lang"></button></div></header>
 <main>
 <section class="mast" aria-labelledby="h1"><div class="layout">
 <div class="case"><span class="eyeline" id="kicker"></span>
@@ -312,6 +312,7 @@ const T={
 en:{
 "crumb": "Rice Records Reader",
   "aboutLink": "About Ajita ↗",
+  "codeText": "Source code ↗",
   "kicker": "Open offline checker demo · Climate evidence",
   "h1": "Same data. Two answers. No warning.",
   "lead": "A spreadsheet can quietly pick one of two matching rows, or count a missing reading as zero. The report shows <b>one number</b>, not the choice behind it.",
@@ -496,6 +497,7 @@ txtFile:'Reference file',txtHash:'Reference SHA-256'
 vi:{
 "crumb": "Sổ ruộng lúa",
   "aboutLink": "Về Ajita ↗",
+  "codeText": "Mã nguồn ↗",
   "kicker": "Bản thử kiểm tra ngoại tuyến mở · Bằng chứng khí hậu",
   "h1": "Cùng dữ liệu. Hai đáp số. Không một lời báo.",
   "lead": "Bảng tính có thể lặng lẽ lấy một trong hai dòng trùng nhãn, hoặc tính ô thiếu số là 0. Báo cáo chỉ in <b>một con số</b>, không cho biết đã chọn cách nào.",
@@ -1071,7 +1073,7 @@ function setLang(next){
   lang=next;
   document.documentElement.lang=lang;
   document.title=t('title');
-  for(const id of ['crumb','tagline','lang','kicker','h1','tourLabel','whyH','whyLead','wCol1','wCol2','wCol3','whyEndT','whyEnd','whyOpen','whyNote','card1Tag','card1Title','card2Tag','card2Title','card3Tag','card3Title','tabVn','tabPh','seasonLabel','riskHead','keepHead','questionLabel','questionHint','save','cellsSummary','verifyH','verifyP','chooseFile','verifySummary','verifyDetails','limitsH','jcm','aboutLink','transition','workTitle','inspect','write','power','powerCopy','buyer'])put(id,t(id));
+  for(const id of ['crumb','tagline','lang','kicker','h1','tourLabel','whyH','whyLead','wCol1','wCol2','wCol3','whyEndT','whyEnd','whyOpen','whyNote','card1Tag','card1Title','card2Tag','card2Title','card3Tag','card3Title','tabVn','tabPh','seasonLabel','riskHead','keepHead','questionLabel','questionHint','save','cellsSummary','verifyH','verifyP','chooseFile','verifySummary','verifyDetails','limitsH','jcm','aboutLink','codeText','transition','workTitle','inspect','write','power','powerCopy','buyer'])put(id,t(id));
   put('aboutFoot',t('aboutLink'));
   put('equalNote',t('weighted'));
   const [before,strong,after]=t('lead').split(/<\/?b>/);
