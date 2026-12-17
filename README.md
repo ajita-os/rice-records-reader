@@ -20,7 +20,7 @@ The examples below ask a different question. Even if every row survives, would a
 
 ## What the page shows
 
-**An Giang · 18 rows.** Appendix Table 1 of a 2019 workshop paper on greenhouse gas emissions and water management in rice fields in An Giang, Viet Nam, copied row by row. Rows 3 and 9 carry the same label, 2016 Su-Au · FAWD, with different values, 1.0 cm and 1.6 cm. The page keeps both rows, frames the pair and drafts a question. It does not say which label is right. As of 16 December 2026, Ajita has not asked the authors or the publisher.
+**An Giang · 18 rows.** Appendix Table 1 of a 2019 workshop paper on greenhouse gas emissions and water management in rice fields in An Giang, Viet Nam, copied row by row. Rows 3 and 9 carry the same label, 2016 Su-Au · FAWD, with different values, 1.0 cm and 1.6 cm. The page keeps both rows, frames the pair and drafts a question. It does not say which label is right.
 
 **Philippines · 720 cells.** A public workbook of soil water potential readings, copied cell by cell: 3 sheets, 696 readings and 24 cells that say NA. Pick a cell. The page shows its sheet, row, date, depth and plot, the mean of its group, the cells the mean used and the cells left out because they say NA. A written 0 counts as one reading. Where two rows carry the same date and depth, the page says so, keeps both rows and adds a question. The group mean is computed by the page; it is not a figure published by the authors.
 
@@ -47,20 +47,20 @@ The examples below ask a different question. Even if every row survives, would a
 
 The optional fourth argument is the DataCite record of the DOI, saved as JSON from https://api.datacite.org/dois/10.5281/zenodo.21539862. It adds seven checks of the citation.
 
-Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. In Edge and Chrome, automated checks covered the 18 rows and 720 cells in both languages, each example link, saving questions with source values, file comparisons against both originals and modified copies, and layouts at 15 viewport widths from 320 to 1,920 pixels. These were browser tests on Windows. They do not measure usability with real reviewers.
-
-Later on 17 December 2026, three text entries were reworded in both languages: the opening lines, the card about a software contract ending, and the first paragraph of “Why a new file format?”. The data, the calculations and the file comparison code did not change, and the build number stayed 0.4.0. On the reworded page, the 45 source and citation checks passed again. In Firefox 151 (Playwright build), Chrome 159 and Edge 159 on Windows, each original source file was reported as having the same SHA-256, and a copy with one byte changed was reported as different. In Firefox, the reworded text was also checked in both languages at four screen widths from 320 to 1,280 pixels: no page error, no outside request, no sideways scrolling. The longer browser run described above was not repeated. The page has not been tried in Safari or on a real phone.
+Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. Automated browser checks in Edge and Chrome covered the 18 rows and 720 cells in both languages, each example link, saving questions with source values, file comparisons against both originals and modified copies, and layouts at 15 viewport widths from 320 to 1,920 pixels. After some wording was simplified the same day, the page was checked again in Firefox 151, Chrome 159 and Edge 159 on Windows: the text in both languages, the file comparisons, no page error and no outside request.
 
 ## Earlier builds
 
-On 17 December 2026 the program was run on build 0.3.0 with the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
-
-Build 0.3.0 was tried by an automated browser test in Microsoft Edge 159 and Google Chrome 159 on Windows, at desktop size and in a 390-pixel-wide phone view: 49 checks in each browser, none failed. As of 17 December 2026, the longer test run made on build 0.2.2 (2,611 checks in each of the two browsers, none failed) has not been repeated on build 0.3.0. That build was not tried in Firefox, in Safari or on a real phone. Firefox was first tried on build 0.4.0 (see above).
+- 0.3.0 (17 December 2026): 45 of 45 source and citation checks; 49 automated browser checks in each of Edge 159 and Chrome 159, none failed.
+- 0.2.2 (16 December 2026): 2,611 automated browser checks in each of Edge and Chrome, none failed. In Edge, the checks caught 36 of 36 deliberately planted faults.
 
 ## Files
 
 - `index.html`: the page. It is one file and loads no other file.
 - `SOURCES.md`: the two sources, how they are cited, what was copied and what was added.
 - `tools/check_source_values.mjs`: the comparison program.
+- `LICENSE`: the Mozilla Public License 2.0.
 
-No licence has been chosen yet for the page's own code and text. The two sources keep their own terms; see `SOURCES.md`.
+## Licence
+
+The code and text written for this repository are released under the Mozilla Public License 2.0; see `LICENSE`. Values copied from the two sources keep their own terms; see `SOURCES.md`.

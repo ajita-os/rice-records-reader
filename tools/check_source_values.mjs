@@ -1,3 +1,6 @@
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
 // check_source_values.mjs (2026-12-16): compares the values held in the source-rows page
 // with the two source files, cell by cell, and checks a list of facts about the two sources that the page relies on.
 // It reads the tables held in the page and the titles, DOI and version it cites. It does not check the page's
