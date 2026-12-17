@@ -60,6 +60,7 @@ Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. Automa
 - `SOURCES.md`: the two sources, how they are cited, what was copied and what was added.
 - `tools/check_source_values.mjs`: the comparison program.
 - `LICENSE`: the Mozilla Public License 2.0.
+- `og.jpg`: the picture shown when a link to the page is shared. The page itself does not load it.
 
 ## Licence
 
