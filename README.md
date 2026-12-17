@@ -49,6 +49,8 @@ The optional fourth argument is the DataCite record of the DOI, saved as JSON fr
 
 Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. In Edge and Chrome, automated checks covered the 18 rows and 720 cells in both languages, each example link, saving questions with source values, file comparisons against both originals and modified copies, and layouts at 15 viewport widths from 320 to 1,920 pixels. These were browser tests on Windows. They do not measure usability with real reviewers.
 
+Later on 17 December 2026, three text entries were reworded in both languages: the opening lines, the card about a software contract ending, and the first paragraph of “Why a new file format?”. The data, the calculations and the file comparison code did not change, and the build number stayed 0.4.0. On the reworded page, the 45 source and citation checks passed again. In Edge and in Chrome, each original source file was reported as having the same SHA-256, and a copy with one byte changed was reported as different. The longer browser run described above was not repeated.
+
 ## Earlier builds
 
 On 17 December 2026 the program was run on build 0.3.0 with the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
