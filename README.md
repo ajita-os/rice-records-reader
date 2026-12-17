@@ -49,13 +49,13 @@ The optional fourth argument is the DataCite record of the DOI, saved as JSON fr
 
 Build 0.4.0 passed all 45 source and citation checks on 17 December 2026. In Edge and Chrome, automated checks covered the 18 rows and 720 cells in both languages, each example link, saving questions with source values, file comparisons against both originals and modified copies, and layouts at 15 viewport widths from 320 to 1,920 pixels. These were browser tests on Windows. They do not measure usability with real reviewers.
 
-Later on 17 December 2026, three text entries were reworded in both languages: the opening lines, the card about a software contract ending, and the first paragraph of “Why a new file format?”. The data, the calculations and the file comparison code did not change, and the build number stayed 0.4.0. On the reworded page, the 45 source and citation checks passed again. In Edge and in Chrome, each original source file was reported as having the same SHA-256, and a copy with one byte changed was reported as different. The longer browser run described above was not repeated.
+Later on 17 December 2026, three text entries were reworded in both languages: the opening lines, the card about a software contract ending, and the first paragraph of “Why a new file format?”. The data, the calculations and the file comparison code did not change, and the build number stayed 0.4.0. On the reworded page, the 45 source and citation checks passed again. In Firefox 151 (Playwright build), Chrome 159 and Edge 159 on Windows, each original source file was reported as having the same SHA-256, and a copy with one byte changed was reported as different. In Firefox, the reworded text was also checked in both languages at four screen widths from 320 to 1,280 pixels: no page error, no outside request, no sideways scrolling. The longer browser run described above was not repeated. The page has not been tried in Safari or on a real phone.
 
 ## Earlier builds
 
 On 17 December 2026 the program was run on build 0.3.0 with the report PDF downloaded from the JIRCAS website and the workbook downloaded from the Zenodo record: 38 checks, none failed. With the DOI record saved on 15 December 2026: 45 checks, none failed.
 
-Build 0.3.0 was tried by an automated browser test in Microsoft Edge 159 and Google Chrome 159 on Windows, at desktop size and in a 390-pixel-wide phone view: 49 checks in each browser, none failed. As of 17 December 2026, the longer test run made on build 0.2.2 (2,611 checks in each of the two browsers, none failed) has not been repeated on build 0.3.0. The page has not been tried in Firefox, in Safari or on a real phone.
+Build 0.3.0 was tried by an automated browser test in Microsoft Edge 159 and Google Chrome 159 on Windows, at desktop size and in a 390-pixel-wide phone view: 49 checks in each browser, none failed. As of 17 December 2026, the longer test run made on build 0.2.2 (2,611 checks in each of the two browsers, none failed) has not been repeated on build 0.3.0. That build was not tried in Firefox, in Safari or on a real phone. Firefox was first tried on build 0.4.0 (see above).
 
 ## Files
 
